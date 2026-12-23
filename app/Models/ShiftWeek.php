@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\ShiftWeekStatus;
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
@@ -25,5 +26,24 @@ class ShiftWeek extends Model
     public function shifts(): HasMany
     {
         return $this->hasMany(Shift::class);
+    }
+
+    /** @return HasMany<ShiftSubmission, $this> */
+    public function submissions(): HasMany
+    {
+        return $this->hasMany(ShiftSubmission::class);
+    }
+
+    /** 締め切りの時刻は、その 1 分間の終わりまで受け付ける（23:59 なら 23:59:59 まで）。 */
+    public function isAcceptingSubmissions(): bool
+    {
+        return $this->status === ShiftWeekStatus::Draft
+            && $this->submission_deadline_at !== null
+            && now()->startOfMinute() <= $this->submission_deadline_at;
+    }
+
+    public static function label(CarbonInterface $monday): string
+    {
+        return $monday->isoFormat('M月D日').'〜'.$monday->addDays(6)->isoFormat('M月D日').'の週';
     }
 }

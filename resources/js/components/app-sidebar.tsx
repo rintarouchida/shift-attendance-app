@@ -1,5 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
-import { LayoutGrid, Users } from 'lucide-react';
+import { CalendarClock, CalendarCheck, LayoutGrid, Users } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
@@ -13,6 +13,8 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
+import { index as availabilitiesIndex } from '@/routes/availabilities';
+import { index as shiftWeeksIndex } from '@/routes/shift-weeks';
 import { index as staffIndex } from '@/routes/staff';
 import type { NavItem } from '@/types';
 
@@ -24,6 +26,18 @@ const mainNavItems: NavItem[] = [
     },
 ];
 
+const availabilityNavItem: NavItem = {
+    title: 'シフト希望',
+    href: availabilitiesIndex(),
+    icon: CalendarCheck,
+};
+
+const deadlineNavItem: NavItem = {
+    title: '希望の締め切り',
+    href: shiftWeeksIndex(),
+    icon: CalendarClock,
+};
+
 const staffNavItem: NavItem = {
     title: 'スタッフ',
     href: staffIndex(),
@@ -32,9 +46,12 @@ const staffNavItem: NavItem = {
 
 export function AppSidebar() {
     const { auth } = usePage().props;
-    const items = auth.can.viewStaff
-        ? [...mainNavItems, staffNavItem]
-        : mainNavItems;
+    const items = [
+        ...mainNavItems,
+        ...(auth.can.submitAvailability ? [availabilityNavItem] : []),
+        ...(auth.can.manageDeadlines ? [deadlineNavItem] : []),
+        ...(auth.can.viewStaff ? [staffNavItem] : []),
+    ];
 
     return (
         <Sidebar collapsible="icon" variant="inset">

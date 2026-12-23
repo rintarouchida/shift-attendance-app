@@ -16,7 +16,11 @@ export type User = {
 
 export type Auth = {
     user: User;
-    can: { viewStaff: boolean };
+    can: {
+        viewStaff: boolean;
+        manageDeadlines: boolean;
+        submitAvailability: boolean;
+    };
 };
 
 export type TwoFactorSetupData = {

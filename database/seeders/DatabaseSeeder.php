@@ -141,6 +141,10 @@ class DatabaseSeeder extends Seeder
             }
 
             [, , $startHour, $hours] = self::STAFF[$i];
+            $week->submissions()->create([
+                'user_id' => $user->id,
+                'submitted_at' => $monday->subDays(6)->setTime(12, 0)->min(now()),
+            ]);
 
             foreach (range(0, 6) as $day) {
                 // 週 2 日を休みにし、休みの曜日を人ごとにずらす

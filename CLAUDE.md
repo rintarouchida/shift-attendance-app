@@ -202,6 +202,7 @@
 | staffing_requirements | 必要人数 | day_of_week（0〜6）, hour（0〜23）, required_count |
 | shift_weeks | シフトの対象週 | week_start_date, submission_deadline_at, status（draft / published）, published_at |
 | shift_availabilities | 出勤可能な希望 | shift_week_id, user_id, start_at, end_at |
+| shift_submissions | 希望の提出記録（「出勤できる日なし」と未提出を区別する） | shift_week_id, user_id, submitted_at |
 | shifts | 確定シフト | shift_week_id, user_id, start_at, end_at |
 | punch_terminals | 打刻端末 | name, token_hash, registered_by, last_used_at, revoked_at |
 | attendances | 打刻実績 | user_id, work_date, clock_in_at, clock_out_at, punch_terminal_id |
@@ -217,11 +218,13 @@ erDiagram
     users ||--o{ hourly_wages : has
     users ||--o{ invitations : sends
     users ||--o{ shift_availabilities : submits
+    users ||--o{ shift_submissions : submits
     users ||--o{ shifts : assigned
     users ||--o{ attendances : punches
     users ||--o{ attendance_corrections : requests
     users ||--o{ audit_logs : acts
     shift_weeks ||--o{ shift_availabilities : contains
+    shift_weeks ||--o{ shift_submissions : receives
     shift_weeks ||--o{ shifts : contains
     punch_terminals ||--o{ attendances : records
     attendances ||--o{ attendance_corrections : corrected_by

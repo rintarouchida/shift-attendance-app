@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\AvailabilityController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\RegistrationController;
+use App\Http\Controllers\ShiftWeekController;
 use App\Http\Controllers\StaffController;
 use Illuminate\Support\Facades\Route;
 
@@ -21,6 +23,13 @@ Route::middleware('auth')->group(function () {
 
     Route::post('invitations', [InvitationController::class, 'store'])->name('invitations.store');
     Route::post('invitations/{invitation}/resend', [InvitationController::class, 'resend'])->name('invitations.resend');
+
+    Route::get('shift-weeks', [ShiftWeekController::class, 'index'])->name('shift-weeks.index');
+    Route::put('shift-weeks/{weekStart}/deadline', [ShiftWeekController::class, 'updateDeadline'])->name('shift-weeks.deadline.update');
+
+    Route::get('availabilities', [AvailabilityController::class, 'index'])->name('availabilities.index');
+    Route::get('availabilities/{shiftWeek}', [AvailabilityController::class, 'edit'])->name('availabilities.edit');
+    Route::put('availabilities/{shiftWeek}', [AvailabilityController::class, 'update'])->name('availabilities.update');
 });
 
 // 招待メールの署名付きURL。GET も POST も同じURLで受け、署名はコントローラで検証する
