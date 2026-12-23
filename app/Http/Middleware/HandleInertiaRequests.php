@@ -2,6 +2,8 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\AttendanceCorrection;
+use App\Models\AuditLog;
 use App\Models\PunchTerminal;
 use App\Models\Shift;
 use App\Models\ShiftWeek;
@@ -50,6 +52,8 @@ class HandleInertiaRequests extends Middleware
                     'manageDeadlines' => $request->user()?->can('manageDeadlines', ShiftWeek::class) ?? false,
                     'manageShifts' => $request->user()?->can('manage', Shift::class) ?? false,
                     'manageRequirements' => $request->user()?->can('manage', StaffingRequirement::class) ?? false,
+                    'reviewCorrections' => $request->user()?->can('reviewAny', AttendanceCorrection::class) ?? false,
+                    'viewAuditLogs' => $request->user()?->can('viewAny', AuditLog::class) ?? false,
                     'manageTerminals' => $request->user()?->can('manage', PunchTerminal::class) ?? false,
                     'submitAvailability' => $request->user()?->can('submitAny', ShiftWeek::class) ?? false,
                 ],

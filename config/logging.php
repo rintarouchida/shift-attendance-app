@@ -54,7 +54,7 @@ return [
 
         'stack' => [
             'driver' => 'stack',
-            'channels' => explode(',', (string) env('LOG_STACK', 'single')),
+            'channels' => explode(',', (string) env('LOG_STACK', 'daily')),
             'ignore_exceptions' => false,
         ],
 
@@ -65,15 +65,16 @@ return [
             'replace_placeholders' => true,
         ],
 
+        // 0 は自動削除なし。圧縮と削除は logs:archive だけが行う
         'daily' => [
             'driver' => 'daily',
             'path' => storage_path('logs/laravel.log'),
             'level' => env('LOG_LEVEL', 'debug'),
-            'days' => env('LOG_DAILY_DAYS', 14),
+            'days' => 0,
             'replace_placeholders' => true,
         ],
 
-        // 監査ログの控え。0 は自動削除なし（削除は logs:archive だけが行う）
+        // 監査ログの控え
         'audit' => [
             'driver' => 'daily',
             'path' => storage_path('logs/audit.log'),

@@ -6,6 +6,8 @@ use App\Enums\Role;
 use App\Observers\UserObserver;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -49,6 +51,17 @@ class User extends Authenticatable
             'is_active' => 'boolean',
             'two_factor_confirmed_at' => 'datetime',
         ];
+    }
+
+    /**
+     * 在籍中のオーナーと店長。
+     *
+     * @param  Builder<User>  $query
+     */
+    #[Scope]
+    protected function admins(Builder $query): void
+    {
+        $query->whereIn('role', [Role::Owner, Role::Manager])->where('is_active', true);
     }
 
     /** @return HasMany<HourlyWage, $this> */

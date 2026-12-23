@@ -1,9 +1,11 @@
-import { Head } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 import PeriodNavigation from '@/components/period-navigation';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import AppLayout from '@/layouts/app-layout';
 import { formatDay, formatMinutes } from '@/lib/dates';
 import { index } from '@/routes/attendances';
+import { create } from '@/routes/corrections';
 import type { BreadcrumbItem } from '@/types';
 
 type AttendanceRow = {
@@ -87,10 +89,21 @@ export default function AttendancesIndex({ month, attendances, total }: Props) {
                                             : ''}
                                     </p>
                                 )}
+                                <Link
+                                    href={create({
+                                        query: { attendance: row.id },
+                                    })}
+                                    className="inline-block py-1 text-sm underline underline-offset-4"
+                                >
+                                    修正を申請
+                                </Link>
                             </li>
                         ))}
                     </ul>
                 )}
+                <Button variant="outline" asChild>
+                    <Link href={create()}>打刻がない日の申請</Link>
+                </Button>
                 <p className="text-xs text-muted-foreground">
                     休憩は、出勤から退勤までが6時間を超えると45分、8時間を超えると60分を自動で差し引きます。
                 </p>

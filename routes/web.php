@@ -1,7 +1,11 @@
 <?php
 
 use App\Http\Controllers\AttendanceController;
+use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\AvailabilityController;
+use App\Http\Controllers\CorrectionController;
+use App\Http\Controllers\CorrectionReviewController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\PunchController;
 use App\Http\Controllers\PunchTerminalController;
@@ -17,7 +21,7 @@ use Illuminate\Support\Facades\Route;
 Route::redirect('/', '/dashboard')->name('home');
 
 Route::middleware('auth')->group(function () {
-    Route::inertia('dashboard', 'dashboard')->name('dashboard');
+    Route::get('dashboard', DashboardController::class)->name('dashboard');
 
     Route::get('registration/complete', [RegistrationController::class, 'complete'])->name('registration.complete');
 
@@ -44,6 +48,16 @@ Route::middleware('auth')->group(function () {
     Route::get('shifts/{weekStart?}', [ShiftController::class, 'index'])->name('shifts.index');
 
     Route::get('attendances/{month?}', [AttendanceController::class, 'index'])->name('attendances.index');
+
+    Route::get('corrections', [CorrectionController::class, 'index'])->name('corrections.index');
+    Route::get('corrections/create', [CorrectionController::class, 'create'])->name('corrections.create');
+    Route::post('corrections', [CorrectionController::class, 'store'])->name('corrections.store');
+
+    Route::get('correction-reviews', [CorrectionReviewController::class, 'index'])->name('correction-reviews.index');
+    Route::post('corrections/{correction}/approve', [CorrectionReviewController::class, 'approve'])->name('corrections.approve');
+    Route::post('corrections/{correction}/reject', [CorrectionReviewController::class, 'reject'])->name('corrections.reject');
+
+    Route::get('audit-logs', [AuditLogController::class, 'index'])->name('audit-logs.index');
 
     Route::get('punch-terminals', [PunchTerminalController::class, 'index'])->name('punch-terminals.index');
     Route::post('punch-terminals', [PunchTerminalController::class, 'store'])->name('punch-terminals.store');
