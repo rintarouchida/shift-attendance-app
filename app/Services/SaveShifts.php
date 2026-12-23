@@ -28,7 +28,7 @@ class SaveShifts
             $week = ShiftWeek::where('week_start_date', $monday->toDateString())->lockForUpdate()->firstOrFail();
 
             if ($week->shiftsVersion() !== $version) {
-                throw ValidationException::withMessages(['shifts' => 'ほかの人がこの週のシフトを更新しました。画面を読み込み直してから、もう一度入力してください。']);
+                throw ValidationException::withMessages(['shifts' => 'ほかの人がこの週のシフトを更新したため、保存できませんでした。最新の内容を確認して、もう一度入力してください。']);
             }
 
             $wasPublished = $week->status === ShiftWeekStatus::Published;
