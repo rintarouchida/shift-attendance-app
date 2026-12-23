@@ -79,6 +79,11 @@ return [
             'transport' => 'array',
         ],
 
+        // APP_DEMO=true のときは、MAIL_MAILER の値にかかわらずこれを使う
+        'demo' => [
+            'transport' => 'demo',
+        ],
+
         'failover' => [
             'transport' => 'failover',
             'mailers' => [

@@ -10,3 +10,4 @@ Artisan::command('inspire', function () {
 
 Schedule::command('shifts:remind')->dailyAt('10:00');
 Schedule::command('logs:archive')->dailyAt('03:00');
+Schedule::command('demo:reset')->dailyAt('04:00')->when(fn (): bool => (bool) config('app.demo'));

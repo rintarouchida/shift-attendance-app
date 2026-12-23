@@ -13,6 +13,7 @@ use App\Models\ShiftWeek;
 use App\Models\StaffingRequirement;
 use App\Models\Store;
 use App\Models\User;
+use App\Support\DemoAccounts;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -29,8 +30,6 @@ class DatabaseSeeder extends Seeder
 {
     /** 初期データの投入は操作ではないため、監査ログに残さない。 */
     use WithoutModelEvents;
-
-    private const PASSWORD = 'password';
 
     private const PIN = '1234';
 
@@ -52,15 +51,15 @@ class DatabaseSeeder extends Seeder
     {
         Store::create(['name' => 'デモ食堂', 'closing_day' => null]);
 
-        $password = Hash::make(self::PASSWORD);
+        $password = Hash::make(DemoAccounts::PASSWORD);
         $pin = Hash::make(self::PIN);
 
-        $owner = $this->user('山田 太郎', 'owner@example.com', Role::Owner, '1001', $password, $pin);
-        $this->user('吉田 恵子', 'manager@example.com', Role::Manager, '1002', $password, $pin);
+        $owner = $this->user('山田 太郎', DemoAccounts::OWNER, Role::Owner, '1001', $password, $pin);
+        $this->user('吉田 恵子', DemoAccounts::MANAGER, Role::Manager, '1002', $password, $pin);
 
         $staff = [];
         foreach (self::STAFF as $i => [$name, $wage]) {
-            $email = $i === 0 ? 'staff@example.com' : 'staff'.($i + 1).'@example.com';
+            $email = $i === 0 ? DemoAccounts::STAFF : 'staff'.($i + 1).'@example.com';
             $user = $this->user($name, $email, Role::Staff, (string) (2001 + $i), $password, $pin);
             $user->hourlyWages()->create(['amount' => $wage, 'effective_from' => today()->subYear()->startOfMonth()]);
             $staff[] = $user;

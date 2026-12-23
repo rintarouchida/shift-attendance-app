@@ -6,6 +6,7 @@ use App\Http\Controllers\AvailabilityController;
 use App\Http\Controllers\CorrectionController;
 use App\Http\Controllers\CorrectionReviewController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DemoMailController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\PunchController;
 use App\Http\Controllers\PunchTerminalController;
@@ -58,6 +59,9 @@ Route::middleware('auth')->group(function () {
     Route::post('corrections/{correction}/reject', [CorrectionReviewController::class, 'reject'])->name('corrections.reject');
 
     Route::get('audit-logs', [AuditLogController::class, 'index'])->name('audit-logs.index');
+
+    Route::get('demo-mails', [DemoMailController::class, 'index'])->name('demo-mails.index');
+    Route::get('demo-mails/{demoMail}', [DemoMailController::class, 'show'])->name('demo-mails.show');
 
     Route::get('punch-terminals', [PunchTerminalController::class, 'index'])->name('punch-terminals.index');
     Route::post('punch-terminals', [PunchTerminalController::class, 'store'])->name('punch-terminals.store');

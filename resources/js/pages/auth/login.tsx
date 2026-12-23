@@ -1,4 +1,4 @@
-import { Form, Head } from '@inertiajs/react';
+import { Form, Head, router } from '@inertiajs/react';
 import InputError from '@/components/input-error';
 import PasswordInput from '@/components/password-input';
 import TextLink from '@/components/text-link';
@@ -14,15 +14,56 @@ import { request } from '@/routes/password';
 type Props = {
     status?: string;
     canResetPassword: boolean;
+    /** デモ環境のときだけ入る */
+    demoAccounts: { role: string; email: string; password: string }[];
 };
 
-export default function Login({ status, canResetPassword }: Props) {
+export default function Login({
+    status,
+    canResetPassword,
+    demoAccounts,
+}: Props) {
     return (
         <AuthLayout
             title="ログイン"
             description="メールアドレスとパスワードを入力してください"
         >
             <Head title="ログイン" />
+
+            {demoAccounts.length > 0 && (
+                <section className="mb-6 space-y-3 rounded-lg border p-4 text-sm">
+                    <h2 className="font-medium">デモ環境です</h2>
+                    <p className="text-muted-foreground">
+                        役割を選ぶとログインできます。データは毎日深夜に元へ戻ります。ほかの人にも見えるため、実在する人の名前やメールアドレスは入力しないでください。
+                    </p>
+                    <ul className="space-y-2">
+                        {demoAccounts.map((account) => (
+                            <li key={account.email}>
+                                <Button
+                                    type="button"
+                                    variant="outline"
+                                    className="h-auto w-full justify-between py-2"
+                                    onClick={() =>
+                                        router.post(store(), {
+                                            email: account.email,
+                                            password: account.password,
+                                        })
+                                    }
+                                >
+                                    <span>{account.role}でログイン</span>
+                                    <span className="text-xs text-muted-foreground">
+                                        {account.email}
+                                    </span>
+                                </Button>
+                            </li>
+                        ))}
+                    </ul>
+                    <p className="text-muted-foreground">
+                        パスワードはすべて{' '}
+                        <code>{demoAccounts[0].password}</code> です。
+                    </p>
+                </section>
+            )}
 
             <Form
                 {...store.form()}
