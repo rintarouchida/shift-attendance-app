@@ -6,6 +6,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import AppLayout from '@/layouts/app-layout';
+import { formatDay } from '@/lib/dates';
 import { edit, index, update } from '@/routes/availabilities';
 import type {
     AvailabilitySlot,
@@ -18,12 +19,6 @@ type Props = {
     days: string[];
     slots: AvailabilitySlot[];
 };
-
-const dayFormat = new Intl.DateTimeFormat('ja-JP', {
-    month: 'long',
-    day: 'numeric',
-    weekday: 'short',
-});
 
 export default function AvailabilitiesEdit({ week, days, slots }: Props) {
     const form = useForm({ slots, unavailable: false });
@@ -86,9 +81,7 @@ export default function AvailabilitiesEdit({ week, days, slots }: Props) {
 
                 <ul className="divide-y rounded-lg border">
                     {days.map((day) => {
-                        const dayLabel = dayFormat.format(
-                            new Date(`${day}T00:00:00`),
-                        );
+                        const dayLabel = formatDay(day);
                         const daySlots = form.data.slots
                             .map((slot, position) => ({ slot, position }))
                             .filter(({ slot }) => slot.date === day);

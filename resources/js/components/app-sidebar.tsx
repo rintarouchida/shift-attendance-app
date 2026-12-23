@@ -1,5 +1,13 @@
 import { Link, usePage } from '@inertiajs/react';
-import { CalendarClock, CalendarCheck, LayoutGrid, Users } from 'lucide-react';
+import {
+    CalendarCheck,
+    CalendarClock,
+    CalendarDays,
+    CalendarPlus,
+    LayoutGrid,
+    UserCheck,
+    Users,
+} from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
@@ -14,8 +22,11 @@ import {
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
 import { index as availabilitiesIndex } from '@/routes/availabilities';
+import { show as shiftBoard } from '@/routes/shift-board';
 import { index as shiftWeeksIndex } from '@/routes/shift-weeks';
+import { index as shiftsIndex } from '@/routes/shifts';
 import { index as staffIndex } from '@/routes/staff';
+import { edit as requirementsEdit } from '@/routes/staffing-requirements';
 import type { NavItem } from '@/types';
 
 const mainNavItems: NavItem[] = [
@@ -24,12 +35,29 @@ const mainNavItems: NavItem[] = [
         href: dashboard(),
         icon: LayoutGrid,
     },
+    {
+        title: 'シフト',
+        href: shiftsIndex(),
+        icon: CalendarDays,
+    },
 ];
 
 const availabilityNavItem: NavItem = {
     title: 'シフト希望',
     href: availabilitiesIndex(),
     icon: CalendarCheck,
+};
+
+const shiftBoardNavItem: NavItem = {
+    title: 'シフト作成',
+    href: shiftBoard(),
+    icon: CalendarPlus,
+};
+
+const requirementNavItem: NavItem = {
+    title: '必要人数',
+    href: requirementsEdit(),
+    icon: UserCheck,
 };
 
 const deadlineNavItem: NavItem = {
@@ -49,7 +77,9 @@ export function AppSidebar() {
     const items = [
         ...mainNavItems,
         ...(auth.can.submitAvailability ? [availabilityNavItem] : []),
+        ...(auth.can.manageShifts ? [shiftBoardNavItem] : []),
         ...(auth.can.manageDeadlines ? [deadlineNavItem] : []),
+        ...(auth.can.manageRequirements ? [requirementNavItem] : []),
         ...(auth.can.viewStaff ? [staffNavItem] : []),
     ];
 

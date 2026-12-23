@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Shifts;
 
 use App\Models\ShiftWeek;
+use App\Support\TimeSlot;
 use Carbon\CarbonImmutable;
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
@@ -57,31 +58,19 @@ class SubmitAvailabilityRequest extends FormRequest
                 return;
             }
 
-            $previousEnd = null;
-
-            foreach (collect($this->slots())->sortBy('start_at', SORT_REGULAR) as $index => $slot) {
-                if ($previousEnd !== null && $slot['start_at'] < $previousEnd) {
-                    $validator->errors()->add("slots.{$index}.start", 'ほかの時間帯と重なっています。');
-                }
-
-                $previousEnd = max($previousEnd, $slot['end_at']);
+            foreach (TimeSlot::overlapping($this->slots()) as $index) {
+                $validator->errors()->add("slots.{$index}.start", 'ほかの時間帯と重なっています。');
             }
         }];
     }
 
-    /**
-     * 終了が開始より前の時間帯は、翌日までの勤務とみなす。
-     *
-     * @return list<array{start_at: CarbonImmutable, end_at: CarbonImmutable}>
-     */
+    /** @return list<array{start_at: CarbonImmutable, end_at: CarbonImmutable}> */
     public function slots(): array
     {
-        return array_map(function (array $slot): array {
-            $start = CarbonImmutable::parse("{$slot['date']} {$slot['start']}");
-            $end = CarbonImmutable::parse("{$slot['date']} {$slot['end']}");
-
-            return ['start_at' => $start, 'end_at' => $end <= $start ? $end->addDay() : $end];
-        }, $this->input('slots'));
+        return array_map(
+            fn (array $slot): array => TimeSlot::parse($slot['date'], $slot['start'], $slot['end']),
+            $this->input('slots'),
+        );
     }
 
     /** @return array<string, string> */

@@ -19,6 +19,8 @@ export type Auth = {
     can: {
         viewStaff: boolean;
         manageDeadlines: boolean;
+        manageShifts: boolean;
+        manageRequirements: boolean;
         submitAvailability: boolean;
     };
 };

@@ -9,6 +9,7 @@ use App\Models\ShiftWeek;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
@@ -52,13 +53,18 @@ class ShiftWeekController extends Controller
     public function updateDeadline(UpdateDeadlineRequest $request): RedirectResponse
     {
         $monday = $request->weekStart();
-        $week = ShiftWeek::firstOrCreate(['week_start_date' => $monday->toDateString()]);
+        $id = ShiftWeek::firstOrCreate(['week_start_date' => $monday->toDateString()])->id;
 
-        if ($week->status === ShiftWeekStatus::Published) {
-            throw ValidationException::withMessages(['deadline' => 'シフトを公開した週の締め切りは変更できません。']);
-        }
+        // 公開の処理と重ならないよう、週の行をロックしてから判定する
+        DB::transaction(function () use ($id, $request): void {
+            $week = ShiftWeek::whereKey($id)->lockForUpdate()->firstOrFail();
 
-        $week->update(['submission_deadline_at' => $request->date('deadline', 'Y-m-d\TH:i')]);
+            if ($week->status === ShiftWeekStatus::Published) {
+                throw ValidationException::withMessages(['deadline' => 'シフトを公開した週の締め切りは変更できません。']);
+            }
+
+            $week->update(['submission_deadline_at' => $request->date('deadline', 'Y-m-d\TH:i')]);
+        });
 
         return to_route('shift-weeks.index')->with('message', ShiftWeek::label($monday).'の締め切りを保存しました。');
     }
