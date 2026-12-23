@@ -6,7 +6,17 @@
 LINEや紙でのシフト調整と、手書きやExcelでの勤怠集計をなくすことを目的にしています。
 
 > [!NOTE]
-> **開発中です。** 現在は、認証、スタッフの招待と管理、シフト希望の提出、シフトの作成と公開、店舗端末での打刻、打刻修正の申請と承認、監査ログの検索までできています。勤務時間の集計と帳票出力、デモ環境は、これから実装します。進み具合は[機能一覧](#機能一覧)をご覧ください。
+> **開発中です。** 現在は、認証、スタッフの招待と管理、シフト希望の提出、シフトの作成と公開、店舗端末での打刻、打刻修正の申請と承認、監査ログの検索、デモ環境の機能までできています。デモ環境の公開と、勤務時間の集計、帳票出力は、これから行います。進み具合は[機能一覧](#機能一覧)をご覧ください。
+
+## 画面
+
+| シフト作成（人員不足を赤で警告） | 管理ダッシュボード |
+| --- | --- |
+| ![シフト作成ボード](docs/images/shift-board.png) | ![管理ダッシュボード](docs/images/dashboard.png) |
+
+| 店舗端末での打刻 | スタッフのマイページ |
+| --- | --- |
+| ![打刻画面](docs/images/punch.png) | <img src="docs/images/my-page.png" alt="マイページ" width="260"> |
 
 ## 解決したいこと
 
@@ -38,7 +48,8 @@ LINEや紙でのシフト調整と、手書きやExcelでの勤怠集計をな�
 | 管理 | 監査ログの記録（シフト、打刻、時給、ロールの変更） | ✅ |
 | 管理 | 監査ログの検索画面、ログの自動圧縮と削除 | ✅ |
 | 集計 | 勤務時間と概算給与の集計、CSV・PDF・Excel出力 | 🚧 |
-| 公開 | デモ環境 | 🚧 |
+| 公開 | デモ用の機能（デモアカウント、日次リセット、メールの画面確認） | ✅ |
+| 公開 | デモ環境の公開 | 🚧 |
 
 ### ロール
 
@@ -81,6 +92,8 @@ LINEや紙でのシフト調整と、手書きやExcelでの勤怠集計をな�
 - **打刻修正の承認フロー**：自分の申請は自分で承認できません。管理者がオーナー1人だけの店では自己承認を認め、監査ログにそのことを残します。ほかの勤務と時間が重なる修正は、申請時と承認時の両方で弾きます。
 - **ログの自動整理**：サーバーの設定に頼らず、アプリ側で古いログを圧縮、削除します。展開した内容が元と一致することを確かめてから、元のファイルを消します。
 
+- **安心して公開できるデモ環境**：メールは設定にかかわらず外へ送らず、画面で内容を確認できます。ほかの人が使えなくなる変更は止め、データは毎日深夜に作り直します。デモ用の設定でなければ、データを消すコマンドは動きません。
+
 ### これから実装するもの
 
 - **サーバー側での情報制御**：勤怠集計でも、権限のない時給や金額は、画面で隠すのではなくサーバーから返しません。
@@ -107,6 +120,45 @@ erDiagram
 
 このほかに、店舗設定の `stores` と、必要人数の `staffing_requirements` があります。
 
+## 画面遷移図
+
+```mermaid
+flowchart LR
+    invite[招待メール] --> register[本登録] --> login
+    login[ログイン] -->|スタッフ| mypage[マイページ]
+    login -->|オーナー・店長| dashboard[管理ダッシュボード]
+
+    subgraph common[全員]
+        shifts[確定シフト]
+        attendances[自分の勤怠] --> request[打刻修正の申請]
+        settings[設定]
+    end
+
+    subgraph staff[スタッフ]
+        mypage --> availability[シフト希望の提出]
+    end
+
+    subgraph admin[オーナー・店長]
+        dashboard --> board[シフト作成]
+        dashboard --> review[打刻修正の承認]
+        dashboard --> deadline[希望の締め切り]
+        dashboard --> requirement[必要人数]
+        dashboard --> members[スタッフ一覧・招待]
+    end
+
+    subgraph owner[オーナーのみ]
+        members --> detail[スタッフ詳細・時給]
+        dashboard --> terminal[打刻端末の登録]
+        dashboard --> audit[監査ログ]
+    end
+
+    mypage --> common
+    dashboard --> common
+    terminal -->|登録した端末| punch[打刻画面]
+```
+
+打刻画面は、登録した店舗端末でだけ、ログインせずに開けます。
+
 ## ローカルでの動かし方
 
 必要なのはDockerだけです。PHPやNode.jsのインストールは要りません。
@@ -120,7 +172,7 @@ cp .env.example .env
 docker run --rm -v "$(pwd):/app" -w /app composer:2 composer install --no-scripts
 
 # コンテナを起動（初回はイメージの作成に数分かかります）
-./vendor/bin/sail up -d
+./vendor/bin/sail up -d --wait
 
 # 初期設定とデモデータの作成
 ./vendor/bin/sail artisan key:generate
@@ -139,18 +191,30 @@ http://localhost を開き、次のアカウントでログインできます。
 | 店長 | `manager@example.com` |
 | スタッフ | `staff@example.com` |
 
-これらはローカルのデモデータ専用のアカウントです。
+これらはデモデータ専用のアカウントです。
+
+### デモ環境として動かす
+
+`.env` の `APP_DEMO` を `true` にすると、公開用のデモ環境と同じ動作になります。
+
+```bash
+./vendor/bin/sail artisan queue:work --stop-when-empty   # 送信待ちのメールを処理し、画面で見られるようにする
+./vendor/bin/sail artisan demo:reset                     # データをすべて消して、初期状態へ戻す
+```
 
 ## テストと静的解析
 
 ```bash
 ./vendor/bin/sail pest                                # テスト
+./vendor/bin/sail php -d pcov.enabled=1 ./vendor/bin/pest --coverage  # カバレッジ
 ./vendor/bin/sail php ./vendor/bin/pint --test        # PHPの整形チェック
 ./vendor/bin/sail php ./vendor/bin/phpstan analyse    # PHPの静的解析
 ./vendor/bin/sail npm run lint:check                  # ESLint
 ./vendor/bin/sail npm run format:check                # Prettier
 ./vendor/bin/sail npm run types:check                 # TypeScriptの型チェック
 ```
+
+テストのカバレッジは95.6%です（2026年12月23日時点、`app` の行単位）。90%を下回ると、CIが失敗します。
 
 同じチェックを、`main` へのpushとプルリクエストのたびにGitHub Actionsで実行しています。
 

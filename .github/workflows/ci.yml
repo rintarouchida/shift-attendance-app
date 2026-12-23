@@ -17,7 +17,7 @@ jobs:
         with:
           php-version: '8.2'
           tools: composer:v2
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
           cache: npm
@@ -56,7 +56,8 @@ jobs:
         with:
           php-version: ${{ matrix.php-version }}
           tools: composer:v2
-      - uses: actions/setup-node@v4
+          coverage: pcov
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
           cache: npm
@@ -64,4 +65,4 @@ jobs:
       - run: npm ci
       - run: cp .env.example .env && php artisan key:generate
       - run: npm run build
-      - run: vendor/bin/pest
+      - run: vendor/bin/pest --coverage --min=90
