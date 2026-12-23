@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AttendanceController;
+use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\AvailabilityController;
 use App\Http\Controllers\CorrectionController;
 use App\Http\Controllers\CorrectionReviewController;
@@ -55,6 +56,8 @@ Route::middleware('auth')->group(function () {
     Route::get('correction-reviews', [CorrectionReviewController::class, 'index'])->name('correction-reviews.index');
     Route::post('corrections/{correction}/approve', [CorrectionReviewController::class, 'approve'])->name('corrections.approve');
     Route::post('corrections/{correction}/reject', [CorrectionReviewController::class, 'reject'])->name('corrections.reject');
+
+    Route::get('audit-logs', [AuditLogController::class, 'index'])->name('audit-logs.index');
 
     Route::get('punch-terminals', [PunchTerminalController::class, 'index'])->name('punch-terminals.index');
     Route::post('punch-terminals', [PunchTerminalController::class, 'store'])->name('punch-terminals.store');

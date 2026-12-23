@@ -23,6 +23,7 @@ export type Auth = {
         manageRequirements: boolean;
         reviewCorrections: boolean;
         manageTerminals: boolean;
+        viewAuditLogs: boolean;
         submitAvailability: boolean;
     };
 };

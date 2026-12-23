@@ -8,6 +8,7 @@ import {
     FilePenLine,
     ClipboardCheck,
     LayoutGrid,
+    ScrollText,
     TabletSmartphone,
     UserCheck,
     Users,
@@ -26,6 +27,7 @@ import {
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
 import { index as attendancesIndex } from '@/routes/attendances';
+import { index as auditLogsIndex } from '@/routes/audit-logs';
 import { index as availabilitiesIndex } from '@/routes/availabilities';
 import { index as reviewsIndex } from '@/routes/correction-reviews';
 import { index as correctionsIndex } from '@/routes/corrections';
@@ -91,6 +93,12 @@ const terminalNavItem: NavItem = {
     icon: TabletSmartphone,
 };
 
+const auditLogNavItem: NavItem = {
+    title: '監査ログ',
+    href: auditLogsIndex(),
+    icon: ScrollText,
+};
+
 const staffNavItem: NavItem = {
     title: 'スタッフ',
     href: staffIndex(),
@@ -113,6 +121,7 @@ export function AppSidebar() {
         ...(auth.can.reviewCorrections ? [reviewNavItem] : []),
         ...(auth.can.viewStaff ? [staffNavItem] : []),
         ...(auth.can.manageTerminals ? [terminalNavItem] : []),
+        ...(auth.can.viewAuditLogs ? [auditLogNavItem] : []),
     ];
 
     return (

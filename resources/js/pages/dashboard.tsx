@@ -144,7 +144,7 @@ export default function Dashboard({
                                                 <span className="block whitespace-nowrap">
                                                     {formatDay(
                                                         day.date,
-                                                    ).replace(/^.*月/, '')}
+                                                    ).replace(/^.*?月/, '')}
                                                 </span>
                                                 <span className="block font-medium tabular-nums">
                                                     {day.shortage_hours}時間
