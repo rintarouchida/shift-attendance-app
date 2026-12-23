@@ -29,6 +29,7 @@ class StaffController extends Controller
                     'can' => [
                         'view' => $actor->can('view', $user),
                         'deactivate' => $actor->can('deactivate', $user),
+                        'reactivate' => $actor->can('reactivate', $user),
                     ],
                 ]),
             'invitations' => Invitation::whereNull('accepted_at')->latest('id')->get()
@@ -77,6 +78,14 @@ class StaffController extends Controller
         $user->forceFill(['is_active' => false])->save();
 
         return to_route('staff.index')->with('message', $user->name.'さんを無効化しました。');
+    }
+
+    public function reactivate(User $user): RedirectResponse
+    {
+        Gate::authorize('reactivate', $user);
+        $user->forceFill(['is_active' => true])->save();
+
+        return to_route('staff.index')->with('message', $user->name.'さんの無効化を取り消しました。');
     }
 
     /** 同じ適用開始日で登録し直すと、金額の訂正として上書きする。 */

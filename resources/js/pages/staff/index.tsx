@@ -19,11 +19,11 @@ import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/app-layout';
 import { ROLE_LABELS } from '@/lib/roles';
 import { resend, store } from '@/routes/invitations';
-import { deactivate, index, show } from '@/routes/staff';
+import { deactivate, index, reactivate, show } from '@/routes/staff';
 import type { BreadcrumbItem, Role, StaffSummary } from '@/types';
 
 type StaffRow = StaffSummary & {
-    can: { view: boolean; deactivate: boolean };
+    can: { view: boolean; deactivate: boolean; reactivate: boolean };
 };
 
 type InvitationRow = {
@@ -266,6 +266,23 @@ export default function StaffIndex({
                                                     無効化
                                                 </Button>
                                             )}
+                                            {user.can.reactivate && (
+                                                <Button
+                                                    variant="ghost"
+                                                    size="sm"
+                                                    disabled={processing}
+                                                    onClick={() =>
+                                                        router.post(
+                                                            reactivate(user.id)
+                                                                .url,
+                                                            {},
+                                                            options,
+                                                        )
+                                                    }
+                                                >
+                                                    無効化を取り消す
+                                                </Button>
+                                            )}
                                         </td>
                                     </tr>
                                 ))}
@@ -284,7 +301,7 @@ export default function StaffIndex({
                         {target?.name}さんを無効化しますか？
                     </DialogTitle>
                     <DialogDescription>
-                        ログインと打刻ができなくなります。過去の勤怠は残ります。画面から元に戻すことはできません。
+                        ログインと打刻ができなくなります。過去の勤怠は残ります。あとから取り消せます。
                     </DialogDescription>
                     <DialogFooter>
                         <DialogClose asChild>

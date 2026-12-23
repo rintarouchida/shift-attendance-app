@@ -108,6 +108,28 @@ test('無効化できる相手は、操作する人のロールで決まる', fu
     ['staff', 'owner', false], ['staff', 'manager', false], ['staff', 'staff', false],
 ]);
 
+test('無効化を取り消せる相手は、無効化できる相手と同じ', function (string $actor, string $target, bool $allowed) {
+    $target = User::factory()->inactive()->create(['role' => $target]);
+
+    $response = $this->actingAs(User::factory()->create(['role' => $actor]))->post(route('staff.reactivate', $target));
+
+    $allowed ? $response->assertRedirect(route('staff.index')) : $response->assertForbidden();
+    expect($target->refresh()->is_active)->toBe($allowed);
+})->with([
+    ['owner', 'owner', false], ['owner', 'manager', true], ['owner', 'staff', true],
+    ['manager', 'owner', false], ['manager', 'manager', false], ['manager', 'staff', true],
+    ['staff', 'owner', false], ['staff', 'manager', false], ['staff', 'staff', false],
+]);
+
+test('無効化を取り消すと、再びログインできる', function () {
+    $staff = User::factory()->inactive()->create();
+    $this->actingAs(User::factory()->owner()->create())->post(route('staff.reactivate', $staff));
+    auth()->logout();
+
+    $this->post(route('login.store'), ['email' => $staff->email, 'password' => 'password']);
+    $this->assertAuthenticatedAs($staff);
+});
+
 test('自分自身は無効化できない', function () {
     foreach (['owner', 'manager'] as $role) {
         $user = User::factory()->create(['role' => $role]);

@@ -27,13 +27,13 @@ class UserPolicy
     /** 店長が無効化できるのはスタッフだけ。オーナーと自分自身は誰も無効化できない。 */
     public function deactivate(User $actor, User $target): bool
     {
-        return $target->is_active
-            && ! $actor->is($target)
-            && match ($actor->role) {
-                Role::Owner => $target->role !== Role::Owner,
-                Role::Manager => $target->role === Role::Staff,
-                Role::Staff => false,
-            };
+        return $target->is_active && $this->canChangeStatus($actor, $target);
+    }
+
+    /** 無効化できる相手であれば、取り消しもできる。 */
+    public function reactivate(User $actor, User $target): bool
+    {
+        return ! $target->is_active && $this->canChangeStatus($actor, $target);
     }
 
     public function viewWages(User $actor, User $target): bool
@@ -45,5 +45,14 @@ class UserPolicy
     public function manageWages(User $actor, User $target): bool
     {
         return $actor->role === Role::Owner;
+    }
+
+    private function canChangeStatus(User $actor, User $target): bool
+    {
+        return ! $actor->is($target) && match ($actor->role) {
+            Role::Owner => $target->role !== Role::Owner,
+            Role::Manager => $target->role === Role::Staff,
+            Role::Staff => false,
+        };
     }
 }

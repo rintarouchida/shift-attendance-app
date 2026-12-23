@@ -16,6 +16,7 @@ Route::middleware('auth')->group(function () {
     Route::get('staff/{user}', [StaffController::class, 'show'])->name('staff.show');
     Route::patch('staff/{user}/role', [StaffController::class, 'updateRole'])->name('staff.role.update');
     Route::post('staff/{user}/deactivate', [StaffController::class, 'deactivate'])->name('staff.deactivate');
+    Route::post('staff/{user}/reactivate', [StaffController::class, 'reactivate'])->name('staff.reactivate');
     Route::post('staff/{user}/wages', [StaffController::class, 'storeWage'])->name('staff.wages.store');
 
     Route::post('invitations', [InvitationController::class, 'store'])->name('invitations.store');
