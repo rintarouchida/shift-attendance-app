@@ -17,6 +17,17 @@ class Invitation extends Model
 
     protected $hidden = ['token_hash'];
 
+    /** 平文のトークンはメールのリンクにだけ含め、DBにはハッシュを保存する。 */
+    public static function hashToken(string $token): string
+    {
+        return hash('sha256', $token);
+    }
+
+    public function isUsable(): bool
+    {
+        return $this->accepted_at === null && $this->expires_at->isFuture();
+    }
+
     /** @return BelongsTo<User, $this> */
     public function inviter(): BelongsTo
     {

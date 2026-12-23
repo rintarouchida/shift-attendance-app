@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use App\Observers\AuditObserver;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+#[ObservedBy(AuditObserver::class)]
 class Attendance extends Model
 {
     protected $fillable = ['user_id', 'work_date', 'clock_in_at', 'clock_out_at', 'punch_terminal_id'];

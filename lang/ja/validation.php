@@ -5,6 +5,8 @@ return [
     'confirmed' => ':attributeが確認用の入力と一致しません。',
     'current_password' => 'パスワードが正しくありません。',
     'date' => ':attributeには正しい日付を入力してください。',
+    'date_format' => ':attributeには正しい日付を入力してください。',
+    'digits' => ':attributeは:digits桁の数字で入力してください。',
     'email' => ':attributeには正しいメールアドレスを入力してください。',
     'enum' => '選択した:attributeは正しくありません。',
     'exists' => '選択した:attributeは正しくありません。',
@@ -34,5 +36,9 @@ return [
         'name' => '氏名',
         'password' => 'パスワード',
         'current_password' => '現在のパスワード',
+        'role' => 'ロール',
+        'amount' => '時給',
+        'effective_from' => '適用開始日',
+        'pin' => 'PIN',
     ],
 ];

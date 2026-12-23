@@ -73,6 +73,14 @@ return [
             'replace_placeholders' => true,
         ],
 
+        // 監査ログの控え。0 は自動削除なし（削除は logs:archive だけが行う）
+        'audit' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/audit.log'),
+            'level' => 'info',
+            'days' => 0,
+        ],
+
         'slack' => [
             'driver' => 'slack',
             'url' => env('LOG_SLACK_WEBHOOK_URL'),

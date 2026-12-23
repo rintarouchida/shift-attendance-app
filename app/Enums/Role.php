@@ -16,4 +16,23 @@ enum Role: string
             self::Staff => 'スタッフ',
         };
     }
+
+    public function isAdmin(): bool
+    {
+        return $this !== self::Staff;
+    }
+
+    /**
+     * 招待できるロール。オーナーは招待では増やせない。
+     *
+     * @return list<self>
+     */
+    public function invitableRoles(): array
+    {
+        return match ($this) {
+            self::Owner => [self::Manager, self::Staff],
+            self::Manager => [self::Staff],
+            self::Staff => [],
+        };
+    }
 }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Settings\PinController;
 use App\Http\Controllers\Settings\ProfileController;
 use App\Http\Controllers\Settings\SecurityController;
 use Illuminate\Support\Facades\Route;
@@ -15,6 +16,11 @@ Route::middleware(['auth'])->group(function () {
     Route::put('settings/password', [SecurityController::class, 'update'])
         ->middleware('throttle:6,1')
         ->name('user-password.update');
+
+    Route::inertia('settings/pin', 'settings/pin')->name('pin.edit');
+    Route::put('settings/pin', [PinController::class, 'update'])
+        ->middleware('throttle:6,1')
+        ->name('pin.update');
 
     Route::inertia('settings/appearance', 'settings/appearance')->name('appearance.edit');
 });
