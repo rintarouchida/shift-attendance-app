@@ -1,4 +1,4 @@
-import { Head, router } from '@inertiajs/react';
+import { Head, router, usePage } from '@inertiajs/react';
 import { TriangleAlert } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import FlashMessage from '@/components/flash-message';
@@ -62,7 +62,11 @@ export default function ShiftBoardShow(props: Props) {
 function Board({ week, version, staff, shifts: saved, analysis }: Props) {
     const [shifts, setShifts] = useState(saved);
     const [result, setResult] = useState(analysis);
-    const [errors, setErrors] = useState<string[]>([]);
+    // ほかの人の更新で作り直されたときも、保存できなかった理由を残す
+    const pageErrors = usePage().props.errors;
+    const [errors, setErrors] = useState<string[]>(() =>
+        Object.values(pageErrors),
+    );
     const [cell, setCell] = useState<Cell | null>(null);
     const [confirming, setConfirming] = useState(false);
     const [processing, setProcessing] = useState(false);
