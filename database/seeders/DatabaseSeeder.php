@@ -14,6 +14,7 @@ use App\Models\StaffingRequirement;
 use App\Models\Store;
 use App\Models\User;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -26,6 +27,9 @@ use Illuminate\Support\Str;
  */
 class DatabaseSeeder extends Seeder
 {
+    /** 初期データの投入は操作ではないため、監査ログに残さない。 */
+    use WithoutModelEvents;
+
     private const PASSWORD = 'password';
 
     private const PIN = '1234';

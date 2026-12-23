@@ -1,11 +1,31 @@
 <?php
 
+use App\Http\Controllers\InvitationController;
+use App\Http\Controllers\RegistrationController;
+use App\Http\Controllers\StaffController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/dashboard')->name('home');
 
 Route::middleware('auth')->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');
+
+    Route::get('registration/complete', [RegistrationController::class, 'complete'])->name('registration.complete');
+
+    Route::get('staff', [StaffController::class, 'index'])->name('staff.index');
+    Route::get('staff/{user}', [StaffController::class, 'show'])->name('staff.show');
+    Route::patch('staff/{user}/role', [StaffController::class, 'updateRole'])->name('staff.role.update');
+    Route::post('staff/{user}/deactivate', [StaffController::class, 'deactivate'])->name('staff.deactivate');
+    Route::post('staff/{user}/wages', [StaffController::class, 'storeWage'])->name('staff.wages.store');
+
+    Route::post('invitations', [InvitationController::class, 'store'])->name('invitations.store');
+    Route::post('invitations/{invitation}/resend', [InvitationController::class, 'resend'])->name('invitations.resend');
+});
+
+// 招待メールの署名付きURL。GET も POST も同じURLで受け、署名はコントローラで検証する
+Route::middleware('guest')->group(function () {
+    Route::get('invitation/{token}', [RegistrationController::class, 'create'])->name('registration.create');
+    Route::post('invitation/{token}', [RegistrationController::class, 'store'])->name('registration.store');
 });
 
 require __DIR__.'/settings.php';

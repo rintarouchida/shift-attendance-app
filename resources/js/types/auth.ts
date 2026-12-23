@@ -16,6 +16,7 @@ export type User = {
 
 export type Auth = {
     user: User;
+    can: { viewStaff: boolean };
 };
 
 export type TwoFactorSetupData = {
@@ -26,3 +27,8 @@ export type TwoFactorSetupData = {
 export type TwoFactorSecretKey = {
     secretKey: string;
 };
+
+export type StaffSummary = Pick<
+    User,
+    'id' | 'name' | 'email' | 'role' | 'staff_code' | 'is_active'
+>;
