@@ -6,7 +6,17 @@
 LINEや紙でのシフト調整と、手書きやExcelでの勤怠集計をなくすことを目的にしています。
 
 > [!NOTE]
-> **開発中です。** 現在は、認証、スタッフの招待と管理、シフト希望の提出、シフトの作成と公開、店舗端末での打刻、打刻修正の申請と承認、監査ログの検索までできています。勤務時間の集計と帳票出力、デモ環境は、これから実装します。進み具合は[機能一覧](#機能一覧)をご覧ください。
+> **開発中です。** 現在は、認証、スタッフの招待と管理、シフト希望の提出、シフトの作成と公開、店舗端末での打刻、打刻修正の申請と承認、監査ログの検索、デモ環境の機能までできています。デモ環境の公開と、勤務時間の集計、帳票出力は、これから行います。進み具合は[機能一覧](#機能一覧)をご覧ください。
+
+## 画面
+
+| シフト作成（人員不足を赤で警告） | 管理ダッシュボード |
+| --- | --- |
+| ![シフト作成ボード](docs/images/shift-board.png) | ![管理ダッシュボード](docs/images/dashboard.png) |
+
+| 店舗端末での打刻 | スタッフのマイページ |
+| --- | --- |
+| ![打刻画面](docs/images/punch.png) | <img src="docs/images/my-page.png" alt="マイページ" width="260"> |
 
 ## 解決したいこと
 
@@ -38,7 +48,8 @@ LINEや紙でのシフト調整と、手書きやExcelでの勤怠集計をな�
 | 管理 | 監査ログの記録（シフト、打刻、時給、ロールの変更） | ✅ |
 | 管理 | 監査ログの検索画面、ログの自動圧縮と削除 | ✅ |
 | 集計 | 勤務時間と概算給与の集計、CSV・PDF・Excel出力 | 🚧 |
-| 公開 | デモ環境 | 🚧 |
+| 公開 | デモ用の機能（デモアカウント、日次リセット、メールの画面確認） | ✅ |
+| 公開 | デモ環境の公開 | 🚧 |
 
 ### ロール
 
@@ -81,6 +92,8 @@ LINEや紙でのシフト調整と、手書きやExcelでの勤怠集計をな�
 - **打刻修正の承認フロー**：自分の申請は自分で承認できません。管理者がオーナー1人だけの店では自己承認を認め、監査ログにそのことを残します。ほかの勤務と時間が重なる修正は、申請時と承認時の両方で弾きます。
 - **ログの自動整理**：サーバーの設定に頼らず、アプリ側で古いログを圧縮、削除します。展開した内容が元と一致することを確かめてから、元のファイルを消します。
 
+- **安心して公開できるデモ環境**：メールは設定にかかわらず外へ送らず、画面で内容を確認できます。ほかの人が使えなくなる変更は止め、データは毎日深夜に作り直します。デモ用の設定でなければ、データを消すコマンドは動きません。
+
 ### これから実装するもの
 
 - **サーバー側での情報制御**：勤怠集計でも、権限のない時給や金額は、画面で隠すのではなくサーバーから返しません。
@@ -107,6 +120,45 @@ erDiagram
 
 このほかに、店舗設定の `stores` と、必要人数の `staffing_requirements` があります。
 
+## 画面遷移図
+
+```mermaid
+flowchart LR
+    invite[招待メール] --> register[本登録] --> login
+    login[ログイン] -->|スタッフ| mypage[マイページ]
+    login -->|オーナー・店長| dashboard[管理ダッシュボード]
+
+    subgraph common[全員]
+        shifts[確定シフト]
+        attendances[自分の勤怠] --> request[打刻修正の申請]
+        settings[設定]
+    end
+
+    subgraph staff[スタッフ]
+        mypage --> availability[シフト希望の提出]
+    end
+
+    subgraph admin[オーナー・店長]
+        dashboard --> board[シフト作成]
+        dashboard --> review[打刻修正の承認]
+        dashboard --> deadline[希望の締め切り]
+        dashboard --> requirement[必要人数]
+        dashboard --> members[スタッフ一覧・招待]
+    end
+
+    subgraph owner[オーナーのみ]
+        members --> detail[スタッフ詳細・時給]
+        dashboard --> terminal[打刻端末の登録]
+        dashboard --> audit[監査ログ]
+    end
+
+    mypage --> common
+    dashboard --> common
+    terminal -->|登録した端末| punch[打刻画面]
+```
+
+打刻画面は、登録した店舗端末でだけ、ログインせずに開けます。
+
 ## ローカルでの動かし方
 
 必要なのはDockerだけです。PHPやNode.jsのインストールは要りません。
@@ -120,7 +172,7 @@ cp .env.example .env
 docker run --rm -v "$(pwd):/app" -w /app composer:2 composer install --no-scripts
 
 # コンテナを起動（初回はイメージの作成に数分かかります）
-./vendor/bin/sail up -d
+./vendor/bin/sail up -d --wait
 
 # 初期設定とデモデータの作成
 ./vendor/bin/sail artisan key:generate
@@ -139,18 +191,55 @@ http://localhost を開き、次のアカウントでログインできます。
 | 店長 | `manager@example.com` |
 | スタッフ | `staff@example.com` |
 
-これらはローカルのデモデータ専用のアカウントです。
+これらはデモデータ専用のアカウントです。
+
+### デモ環境として動かす
+
+`.env` の `APP_DEMO` を `true` にすると、公開用のデモ環境と同じ動作になります。ログイン画面のボタンだけでログインでき、送信されたメールも画面で読めます。
+
+### 動作確認の手順
+
+主な機能を、1つの流れで確認できます。先に `.env` の `APP_DEMO` を `true` にして、データを初期状態に戻してください。
+
+```bash
+./vendor/bin/sail artisan demo:reset   # データをすべて消して、初期状態へ戻す
+```
+
+| | ログインする役割 | 操作 | 確認できること |
+| --- | --- | --- | --- |
+| 1 | スタッフ | 「シフト希望」で来週を開き、時間帯を変えて「提出する」を押す | 締め切り前なら何度でも出し直せる |
+| 2 | 店長 | 「シフト作成」で来週を開き、マスを押して時刻を入力する | 提出された希望が背景に出る。人が足りない時間帯は赤くなる |
+| 3 | 店長 | 「公開する」を押し、下のコマンドでメールを処理して「送信メール（デモ）」を開く | シフトに入れた人へ通知が届く |
+| 4 | オーナー | 「打刻端末」で名前を付けて登録し、スタッフ番号 `2001`、PIN `1234` で「出勤」を押す（出勤中と表示されたら「退勤」） | 登録した端末だけで打刻でき、二重の出勤は弾かれる |
+| 5 | スタッフ | 「自分の勤怠」で2件目以降の「修正を申請」を押し、時刻と理由を入れて申請する（1件目はデモデータで申請中） | 承認されるまで勤怠は変わらない |
+| 6 | 店長 | 「打刻修正の承認」で「承認する」を押す | 申請した時刻が勤怠に反映される |
+| 7 | オーナー | 「監査ログ」を開く | だれが何をどう変えたかが残る |
+
+4のあとは打刻画面に切り替わり、ログアウトします。続けるときは http://localhost/login を開いてください。
+
+本番ではcronが動かす処理を、手元では次のコマンドで実行します。
+
+```bash
+./vendor/bin/sail artisan queue:work --stop-when-empty   # 送信待ちのメールを処理する
+./vendor/bin/sail artisan shifts:remind                  # 締め切り前日のリマインドを送る
+./vendor/bin/sail artisan logs:archive                   # 古いログを圧縮、削除する
+```
+
+`APP_DEMO` が `false` のときは、メールの内容は `storage/logs` のログに出ます。デモデータの日付は作成した日が基準なので、日がたったら作り直してください。
 
 ## テストと静的解析
 
 ```bash
 ./vendor/bin/sail pest                                # テスト
+./vendor/bin/sail php -d pcov.enabled=1 ./vendor/bin/pest --coverage  # カバレッジ
 ./vendor/bin/sail php ./vendor/bin/pint --test        # PHPの整形チェック
 ./vendor/bin/sail php ./vendor/bin/phpstan analyse    # PHPの静的解析
 ./vendor/bin/sail npm run lint:check                  # ESLint
 ./vendor/bin/sail npm run format:check                # Prettier
 ./vendor/bin/sail npm run types:check                 # TypeScriptの型チェック
 ```
+
+テストのカバレッジは95.6%です（2026年12月23日時点、`app` の行単位）。90%を下回ると、CIが失敗します。
 
 同じチェックを、`main` へのpushとプルリクエストのたびにGitHub Actionsで実行しています。
 

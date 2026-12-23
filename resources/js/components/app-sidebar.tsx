@@ -8,6 +8,7 @@ import {
     FilePenLine,
     ClipboardCheck,
     LayoutGrid,
+    Mail,
     ScrollText,
     TabletSmartphone,
     UserCheck,
@@ -31,6 +32,7 @@ import { index as auditLogsIndex } from '@/routes/audit-logs';
 import { index as availabilitiesIndex } from '@/routes/availabilities';
 import { index as reviewsIndex } from '@/routes/correction-reviews';
 import { index as correctionsIndex } from '@/routes/corrections';
+import { index as demoMailsIndex } from '@/routes/demo-mails';
 import { index as terminalsIndex } from '@/routes/punch-terminals';
 import { show as shiftBoard } from '@/routes/shift-board';
 import { index as shiftWeeksIndex } from '@/routes/shift-weeks';
@@ -99,6 +101,12 @@ const auditLogNavItem: NavItem = {
     icon: ScrollText,
 };
 
+const demoMailNavItem: NavItem = {
+    title: '送信メール（デモ）',
+    href: demoMailsIndex(),
+    icon: Mail,
+};
+
 const staffNavItem: NavItem = {
     title: 'スタッフ',
     href: staffIndex(),
@@ -106,7 +114,7 @@ const staffNavItem: NavItem = {
 };
 
 export function AppSidebar() {
-    const { auth } = usePage().props;
+    const { auth, demo } = usePage().props;
     const items = [
         {
             title: auth.can.reviewCorrections ? 'ダッシュボード' : 'マイページ',
@@ -122,6 +130,7 @@ export function AppSidebar() {
         ...(auth.can.viewStaff ? [staffNavItem] : []),
         ...(auth.can.manageTerminals ? [terminalNavItem] : []),
         ...(auth.can.viewAuditLogs ? [auditLogNavItem] : []),
+        ...(demo ? [demoMailNavItem] : []),
     ];
 
     return (

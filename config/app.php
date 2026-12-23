@@ -41,6 +41,9 @@ return [
 
     'debug' => (bool) env('APP_DEBUG', false),
 
+    // 公開デモ用の動作に切り替える。毎晩データを消すため、実際の店舗では必ず false にする
+    'demo' => (bool) env('APP_DEMO', false),
+
     /*
     |--------------------------------------------------------------------------
     | Application URL

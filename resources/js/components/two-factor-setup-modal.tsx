@@ -104,7 +104,7 @@ function TwoFactorSetupStep({
                     <div className="relative flex w-full items-center justify-center">
                         <div className="absolute inset-0 top-1/2 h-px w-full bg-border" />
                         <span className="relative bg-card px-2 py-1">
-                            or, enter the code manually
+                            または、次のキーを入力
                         </span>
                     </div>
 
@@ -261,27 +261,27 @@ export default function TwoFactorSetupModal({
     }>(() => {
         if (twoFactorEnabled) {
             return {
-                title: 'Two-factor authentication enabled',
+                title: '2段階認証を有効にしました',
                 description:
-                    'Two-factor authentication is now enabled. Scan the QR code or enter the setup key in your authenticator app.',
-                buttonText: 'Close',
+                    '2段階認証が有効になりました。QRコードを読み取るか、キーを認証アプリに入力してください。',
+                buttonText: '閉じる',
             };
         }
 
         if (showVerificationStep) {
             return {
-                title: 'Verify authentication code',
+                title: '番号の確認',
                 description:
-                    'Enter the 6-digit code from your authenticator app',
-                buttonText: 'Continue',
+                    '認証アプリに表示された6桁の番号を入力してください',
+                buttonText: '次へ',
             };
         }
 
         return {
-            title: 'Enable two-factor authentication',
+            title: '2段階認証を有効にする',
             description:
-                'To finish enabling two-factor authentication, scan the QR code or enter the setup key in your authenticator app',
-            buttonText: 'Continue',
+                '認証アプリでQRコードを読み取るか、キーを入力してください',
+            buttonText: '次へ',
         };
     }, [twoFactorEnabled, showVerificationStep]);
 

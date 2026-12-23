@@ -23,7 +23,7 @@ export default function Pin() {
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="打刻用PIN" />
 
-            <SettingsLayout>
+            <SettingsLayout lockedInDemo>
                 <div className="space-y-6">
                     <Heading
                         variant="small"

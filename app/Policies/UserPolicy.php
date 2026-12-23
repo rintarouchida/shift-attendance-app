@@ -4,6 +4,7 @@ namespace App\Policies;
 
 use App\Enums\Role;
 use App\Models\User;
+use App\Support\DemoAccounts;
 
 class UserPolicy
 {
@@ -21,7 +22,8 @@ class UserPolicy
     /** 店舗からオーナーがいなくなるのを防ぐため、オーナー自身のロールは変えられない。 */
     public function updateRole(User $actor, User $target): bool
     {
-        return $actor->role === Role::Owner && $target->role !== Role::Owner;
+        return $actor->role === Role::Owner && $target->role !== Role::Owner
+            && ! DemoAccounts::isProtected($target->email);
     }
 
     /** 店長が無効化できるのはスタッフだけ。オーナーと自分自身は誰も無効化できない。 */
@@ -49,7 +51,7 @@ class UserPolicy
 
     private function canChangeStatus(User $actor, User $target): bool
     {
-        return ! $actor->is($target) && match ($actor->role) {
+        return ! $actor->is($target) && ! DemoAccounts::isProtected($target->email) && match ($actor->role) {
             Role::Owner => $target->role !== Role::Owner,
             Role::Manager => $target->role === Role::Staff,
             Role::Staff => false,

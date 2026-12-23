@@ -10,7 +10,7 @@
 - 目的：LINEや紙でのシフト調整と、手書き・Excelでの勤怠集計をなくす
 - 提供形態：1社に1環境を導入する受託納品型。**マルチテナントにしない。店舗は1つだけ**
 - 用途：中小企業・個人事業主からの受託開発につなげるポートフォリオ。デモ環境を公開する
-- 開発期間：1週間でMVPを作る
+- 開発期間：1週間でMVPを作り、8日目にデモ環境を公開する
 
 ## 2. 技術スタック
 
@@ -208,6 +208,7 @@
 | attendances | 打刻実績 | user_id, work_date, clock_in_at, clock_out_at, punch_terminal_id |
 | attendance_corrections | 打刻修正申請 | attendance_id（打刻忘れは null）, user_id, requested_clock_in_at, requested_clock_out_at, reason, status（pending / approved / rejected）, reviewed_by, reviewed_at |
 | audit_logs | 監査ログ | actor_id, action, auditable_type, auditable_id, before（JSON）, after（JSON）, ip_address, created_at |
+| demo_mails | デモ環境でだけ使う、送信したことにしたメール | recipients, subject, html |
 
 Laravel 標準の `sessions`、`jobs`、`failed_jobs`、`password_reset_tokens`、`cache` も使う。
 
@@ -285,7 +286,7 @@ erDiagram
 - デモ環境ではパスワード変更・2段階認証の有効化・デモアカウントの削除を禁止する
 - シーダーは1週間分の希望・シフト・打刻・修正申請を含め、人員不足警告が見える状態にする
 
-## 13. 実装順序（1週間）
+## 13. 実装順序（8日間）
 
 各 Day の終わりに CI が通っていること。
 
@@ -295,9 +296,10 @@ erDiagram
 - [ ] **Day 4**：必要人数の設定、シフト作成ボード、不足警告、公開と通知 → 公開したシフトを staff が見られる
 - [ ] **Day 5**：打刻端末の登録、打刻画面、休憩控除と深夜計算の Service と Unit テスト → 端末から出退勤できる
 - [ ] **Day 6**：打刻修正の申請・承認、管理ダッシュボード、ログの日次分割と `logs:archive` → 修正が承認で勤怠に反映される
-- [ ] **Day 7**：デモ環境のデプロイと日次リセット、README・ER図・画面遷移図、仕上げ → デモURLを公開できる
+- [ ] **Day 7**：デモ環境の機能（デモアカウント、日次リセット、メールの画面確認）、README・ER図・画面遷移図、仕上げ → ローカルでデモ環境が一通り動く
+- [ ] **Day 8**：共用サーバーの契約とデプロイ（HTTPS、cron、本番用の `.env`）、README へのデモURL追記、リポジトリの公開 → デモURLを公開できる
 
-余裕があれば Day 7 後半で集計と CSV 出力に着手する。PDF・Excel・2段階認証は翌週。
+余裕があれば Day 8 後半で集計と CSV 出力に着手する。PDF・Excel・2段階認証は翌週。
 
 ## 14. 公開する成果物
 

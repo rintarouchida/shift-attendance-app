@@ -13,7 +13,7 @@ import type { BreadcrumbItem } from '@/types';
 
 const breadcrumbs: BreadcrumbItem[] = [
     {
-        title: 'Profile settings',
+        title: 'プロフィール',
         href: edit(),
     },
 ];
@@ -23,16 +23,16 @@ export default function Profile() {
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
-            <Head title="Profile settings" />
+            <Head title="プロフィール" />
 
-            <h1 className="sr-only">Profile settings</h1>
+            <h1 className="sr-only">プロフィール</h1>
 
-            <SettingsLayout>
+            <SettingsLayout lockedInDemo>
                 <div className="space-y-6">
                     <Heading
                         variant="small"
-                        title="Profile information"
-                        description="Update your name and email address"
+                        title="プロフィール"
+                        description="氏名とメールアドレスを変更します"
                     />
 
                     <Form
@@ -45,7 +45,7 @@ export default function Profile() {
                         {({ processing, recentlySuccessful, errors }) => (
                             <>
                                 <div className="grid gap-2">
-                                    <Label htmlFor="name">Name</Label>
+                                    <Label htmlFor="name">氏名</Label>
 
                                     <Input
                                         id="name"
@@ -54,7 +54,7 @@ export default function Profile() {
                                         name="name"
                                         required
                                         autoComplete="name"
-                                        placeholder="Full name"
+                                        placeholder="氏名"
                                     />
 
                                     <InputError
@@ -64,7 +64,9 @@ export default function Profile() {
                                 </div>
 
                                 <div className="grid gap-2">
-                                    <Label htmlFor="email">Email address</Label>
+                                    <Label htmlFor="email">
+                                        メールアドレス
+                                    </Label>
 
                                     <Input
                                         id="email"
@@ -74,7 +76,7 @@ export default function Profile() {
                                         name="email"
                                         required
                                         autoComplete="username"
-                                        placeholder="Email address"
+                                        placeholder="メールアドレス"
                                     />
 
                                     <InputError
@@ -88,7 +90,7 @@ export default function Profile() {
                                         disabled={processing}
                                         data-test="update-profile-button"
                                     >
-                                        Save
+                                        保存する
                                     </Button>
 
                                     <Transition
@@ -99,7 +101,7 @@ export default function Profile() {
                                         leaveTo="opacity-0"
                                     >
                                         <p className="text-sm text-neutral-600">
-                                            Saved
+                                            保存しました
                                         </p>
                                     </Transition>
                                 </div>

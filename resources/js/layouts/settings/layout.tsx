@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import type { PropsWithChildren } from 'react';
 import Heading from '@/components/heading';
 import { Button } from '@/components/ui/button';
@@ -13,12 +13,12 @@ import type { NavItem } from '@/types';
 
 const sidebarNavItems: NavItem[] = [
     {
-        title: 'Profile',
+        title: 'プロフィール',
         href: edit(),
         icon: null,
     },
     {
-        title: 'Security',
+        title: 'パスワードと2段階認証',
         href: editSecurity(),
         icon: null,
     },
@@ -28,13 +28,23 @@ const sidebarNavItems: NavItem[] = [
         icon: null,
     },
     {
-        title: 'Appearance',
+        title: '表示',
         href: editAppearance(),
         icon: null,
     },
 ];
 
-export default function SettingsLayout({ children }: PropsWithChildren) {
+type Props = PropsWithChildren<{
+    /** デモ環境では変更できない画面か */
+    lockedInDemo?: boolean;
+}>;
+
+export default function SettingsLayout({
+    children,
+    lockedInDemo = false,
+}: Props) {
+    const { demo } = usePage().props;
+    const isLocked = demo && lockedInDemo;
     const { isCurrentOrParentUrl } = useCurrentUrl();
 
     // When server-side rendering, we only render the layout on the client...
@@ -45,15 +55,15 @@ export default function SettingsLayout({ children }: PropsWithChildren) {
     return (
         <div className="px-4 py-6">
             <Heading
-                title="Settings"
-                description="Manage your profile and account settings"
+                title="設定"
+                description="プロフィールやログイン方法などを変更します"
             />
 
             <div className="flex flex-col lg:flex-row lg:space-x-12">
                 <aside className="w-full max-w-xl lg:w-48">
                     <nav
                         className="flex flex-col space-y-1 space-x-0"
-                        aria-label="Settings"
+                        aria-label="設定"
                     >
                         {sidebarNavItems.map((item, index) => (
                             <Button
@@ -80,7 +90,20 @@ export default function SettingsLayout({ children }: PropsWithChildren) {
 
                 <div className="flex-1 md:max-w-2xl">
                     <section className="max-w-xl space-y-12">
-                        {children}
+                        {isLocked && (
+                            <p
+                                role="note"
+                                className="rounded-lg border p-4 text-sm"
+                            >
+                                デモ環境では、この画面の内容を変更できません。
+                            </p>
+                        )}
+                        <fieldset
+                            disabled={isLocked}
+                            className="min-w-0 space-y-12"
+                        >
+                            {children}
+                        </fieldset>
                     </section>
                 </div>
             </div>
