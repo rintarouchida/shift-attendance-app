@@ -36,6 +36,7 @@ return [
         'name' => '氏名',
         'password' => 'パスワード',
         'current_password' => '現在のパスワード',
+        'deadline' => '締め切り',
         'role' => 'ロール',
         'amount' => '時給',
         'effective_from' => '適用開始日',

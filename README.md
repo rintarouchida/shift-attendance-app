@@ -6,7 +6,7 @@
 LINEや紙でのシフト調整と、手書きやExcelでの勤怠集計をなくすことを目的にしています。
 
 > [!NOTE]
-> **開発中です。** 現在は、認証、スタッフの招待と管理、監査ログの記録までできています。シフトや打刻の画面はこれから実装します。進み具合は[機能一覧](#機能一覧)をご覧ください。
+> **開発中です。** 現在は、認証、スタッフの招待と管理、シフト希望の提出、監査ログの記録までできています。シフトや打刻の画面はこれから実装します。進み具合は[機能一覧](#機能一覧)をご覧ください。
 
 ## 解決したいこと
 
@@ -28,7 +28,7 @@ LINEや紙でのシフト調整と、手書きやExcelでの勤怠集計をな�
 | 認証 | 2段階認証（TOTP、任意設定） | ✅ |
 | 基盤 | 全テーブルのマイグレーション、デモデータ、CI | ✅ |
 | スタッフ | 招待メールでの登録、ロールごとの権限制御、時給履歴、無効化と取り消し | ✅ |
-| シフト | 希望の提出、週ごとの締め切り、リマインドメール | 🚧 |
+| シフト | 希望の提出、週ごとの締め切り、リマインドメール | ✅ |
 | シフト | 週表示の作成ボード、人員不足の警告、公開と通知 | 🚧 |
 | 勤怠 | 店舗端末での打刻（スタッフ番号とPIN）、休憩の自動控除 | 🚧 |
 | 勤怠 | 打刻修正の申請と承認 | 🚧 |
@@ -83,12 +83,14 @@ erDiagram
     users ||--o{ hourly_wages : has
     users ||--o{ invitations : sends
     users ||--o{ shift_availabilities : submits
+    users ||--o{ shift_submissions : submits
     users ||--o{ shifts : assigned
     users ||--o{ attendances : punches
     users ||--o{ attendance_corrections : requests
     users ||--o{ audit_logs : acts
     users ||--o{ punch_terminals : registers
     shift_weeks ||--o{ shift_availabilities : contains
+    shift_weeks ||--o{ shift_submissions : receives
     shift_weeks ||--o{ shifts : contains
     punch_terminals ||--o{ attendances : records
     attendances ||--o{ attendance_corrections : corrected_by
