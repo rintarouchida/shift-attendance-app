@@ -92,6 +92,8 @@ class AuthenticationTest extends TestCase
             'password' => 'wrong-password',
         ]);
 
-        $response->assertTooManyRequests();
+        $response->assertSessionHasErrors('email');
+        $this->assertStringContainsString('試行回数が多すぎます', session('errors')->first('email'));
+        $this->assertGuest();
     }
 }

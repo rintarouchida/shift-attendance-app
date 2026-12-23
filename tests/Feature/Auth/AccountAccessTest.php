@@ -1,6 +1,10 @@
 <?php
 
 use App\Models\User;
+use App\Notifications\ResetPassword;
+use Illuminate\Contracts\Queue\ShouldBeEncrypted;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
 test('無効化されたユーザーはログインできない', function () {
@@ -20,7 +24,8 @@ test('5回失敗すると、正しいパスワードでもロックされる', f
     }
 
     $this->post(route('login.store'), ['email' => $user->email, 'password' => 'password'])
-        ->assertTooManyRequests();
+        ->assertSessionHasErrors('email');
+    expect(session('errors')->first('email'))->toContain('試行回数が多すぎます');
 
     $this->assertGuest();
 });
@@ -38,4 +43,23 @@ test('画面に渡すユーザー情報に秘密の値を含めない', function
             ->where('auth.user.id', $user->id)
             ->missing('auth.user.pin_hash')
             ->missing('auth.user.password'));
+});
+
+test('パスワード再設定のメールは日本語で、暗号化してキューに入れる', function () {
+    $user = User::factory()->create();
+    $notification = new ResetPassword('secret-token');
+
+    expect($notification)->toBeInstanceOf(ShouldQueue::class)
+        ->toBeInstanceOf(ShouldBeEncrypted::class)
+        ->and($notification->toMail($user)->subject)->toContain('パスワードの再設定')
+        ->and($notification->toMail($user)->render()->toHtml())->toContain('secret-token')->not->toContain('Reset Password');
+
+    config(['queue.default' => 'database']);
+    $this->post(route('password.email'), ['email' => $user->email]);
+    expect(DB::table('jobs')->count())->toBe(1);
+});
+
+test('権限がないときの画面は、日本語で表示する', function () {
+    $this->actingAs(User::factory()->create())->get(route('staff.index'))
+        ->assertForbidden()->assertSee('この操作をする権限がありません。');
 });
