@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Services\AuditLogger;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
@@ -15,7 +16,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // 操作者の指定を、オブザーバーからも参照できるように共有する
+        $this->app->scoped(AuditLogger::class);
     }
 
     /**

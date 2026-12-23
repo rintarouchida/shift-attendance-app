@@ -1,5 +1,5 @@
 import { Head } from '@inertiajs/react';
-import WeekNavigation from '@/components/week-navigation';
+import PeriodNavigation from '@/components/period-navigation';
 import AppLayout from '@/layouts/app-layout';
 import { formatDay, formatTimeRange } from '@/lib/dates';
 import { cn } from '@/lib/utils';
@@ -32,7 +32,7 @@ export default function ShiftsIndex({ week, days }: Props) {
             <Head title={`シフト ${week.label}`} />
 
             <div className="space-y-6 p-4">
-                <WeekNavigation
+                <PeriodNavigation
                     label={week.label}
                     previous={index(week.previous)}
                     next={index(week.next)}

@@ -1,13 +1,17 @@
 <?php
 
+use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\AvailabilityController;
 use App\Http\Controllers\InvitationController;
+use App\Http\Controllers\PunchController;
+use App\Http\Controllers\PunchTerminalController;
 use App\Http\Controllers\RegistrationController;
 use App\Http\Controllers\ShiftBoardController;
 use App\Http\Controllers\ShiftController;
 use App\Http\Controllers\ShiftWeekController;
 use App\Http\Controllers\StaffController;
 use App\Http\Controllers\StaffingRequirementController;
+use App\Http\Middleware\EnsurePunchTerminal;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/dashboard')->name('home');
@@ -39,9 +43,21 @@ Route::middleware('auth')->group(function () {
 
     Route::get('shifts/{weekStart?}', [ShiftController::class, 'index'])->name('shifts.index');
 
+    Route::get('attendances/{month?}', [AttendanceController::class, 'index'])->name('attendances.index');
+
+    Route::get('punch-terminals', [PunchTerminalController::class, 'index'])->name('punch-terminals.index');
+    Route::post('punch-terminals', [PunchTerminalController::class, 'store'])->name('punch-terminals.store');
+    Route::post('punch-terminals/{punchTerminal}/revoke', [PunchTerminalController::class, 'revoke'])->name('punch-terminals.revoke');
+
     Route::get('availabilities', [AvailabilityController::class, 'index'])->name('availabilities.index');
     Route::get('availabilities/{shiftWeek}', [AvailabilityController::class, 'edit'])->name('availabilities.edit');
     Route::put('availabilities/{shiftWeek}', [AvailabilityController::class, 'update'])->name('availabilities.update');
+});
+
+// 店舗端末の打刻画面。ログインは不要で、登録済みの端末だけが使える
+Route::middleware(EnsurePunchTerminal::class)->group(function () {
+    Route::get('punch', [PunchController::class, 'show'])->name('punch.show');
+    Route::post('punch', [PunchController::class, 'store'])->name('punch.store');
 });
 
 // 招待メールの署名付きURL。GET も POST も同じURLで受け、署名はコントローラで検証する

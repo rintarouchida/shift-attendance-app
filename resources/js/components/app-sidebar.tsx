@@ -4,7 +4,9 @@ import {
     CalendarClock,
     CalendarDays,
     CalendarPlus,
+    Clock,
     LayoutGrid,
+    TabletSmartphone,
     UserCheck,
     Users,
 } from 'lucide-react';
@@ -21,7 +23,9 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
+import { index as attendancesIndex } from '@/routes/attendances';
 import { index as availabilitiesIndex } from '@/routes/availabilities';
+import { index as terminalsIndex } from '@/routes/punch-terminals';
 import { show as shiftBoard } from '@/routes/shift-board';
 import { index as shiftWeeksIndex } from '@/routes/shift-weeks';
 import { index as shiftsIndex } from '@/routes/shifts';
@@ -39,6 +43,11 @@ const mainNavItems: NavItem[] = [
         title: 'シフト',
         href: shiftsIndex(),
         icon: CalendarDays,
+    },
+    {
+        title: '自分の勤怠',
+        href: attendancesIndex(),
+        icon: Clock,
     },
 ];
 
@@ -66,6 +75,12 @@ const deadlineNavItem: NavItem = {
     icon: CalendarClock,
 };
 
+const terminalNavItem: NavItem = {
+    title: '打刻端末',
+    href: terminalsIndex(),
+    icon: TabletSmartphone,
+};
+
 const staffNavItem: NavItem = {
     title: 'スタッフ',
     href: staffIndex(),
@@ -81,6 +96,7 @@ export function AppSidebar() {
         ...(auth.can.manageDeadlines ? [deadlineNavItem] : []),
         ...(auth.can.manageRequirements ? [requirementNavItem] : []),
         ...(auth.can.viewStaff ? [staffNavItem] : []),
+        ...(auth.can.manageTerminals ? [terminalNavItem] : []),
     ];
 
     return (

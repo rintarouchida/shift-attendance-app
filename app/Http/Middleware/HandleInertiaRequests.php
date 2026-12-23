@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\PunchTerminal;
 use App\Models\Shift;
 use App\Models\ShiftWeek;
 use App\Models\StaffingRequirement;
@@ -49,6 +50,7 @@ class HandleInertiaRequests extends Middleware
                     'manageDeadlines' => $request->user()?->can('manageDeadlines', ShiftWeek::class) ?? false,
                     'manageShifts' => $request->user()?->can('manage', Shift::class) ?? false,
                     'manageRequirements' => $request->user()?->can('manage', StaffingRequirement::class) ?? false,
+                    'manageTerminals' => $request->user()?->can('manage', PunchTerminal::class) ?? false,
                     'submitAvailability' => $request->user()?->can('submitAny', ShiftWeek::class) ?? false,
                 ],
             ],
