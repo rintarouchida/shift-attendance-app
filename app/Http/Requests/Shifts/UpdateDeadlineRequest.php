@@ -14,14 +14,9 @@ class UpdateDeadlineRequest extends FormRequest
         return $this->user()->can('manageDeadlines', ShiftWeek::class);
     }
 
-    /** 対象週の月曜日。月曜日以外や存在しない日付のURLは 404 にする。 */
     public function weekStart(): CarbonImmutable
     {
-        $value = (string) $this->route('weekStart');
-        $date = CarbonImmutable::hasFormat($value, 'Y-m-d') ? CarbonImmutable::parse($value) : null;
-        abort_unless($date?->toDateString() === $value && $date->isMonday(), 404);
-
-        return $date;
+        return ShiftWeek::parseStartOrFail((string) $this->route('weekStart'));
     }
 
     /** @return array<string, ValidationRule|array<mixed>|string> */

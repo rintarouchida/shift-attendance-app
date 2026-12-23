@@ -17,6 +17,13 @@ class Shift extends Model
         return ['start_at' => 'datetime', 'end_at' => 'datetime'];
     }
 
+    /** 例：12月28日(月) 18:00〜翌01:00 */
+    public function label(): string
+    {
+        return $this->start_at->isoFormat('M月D日(ddd) HH:mm').'〜'
+            .($this->end_at->isSameDay($this->start_at) ? '' : '翌').$this->end_at->format('H:i');
+    }
+
     /** @return BelongsTo<ShiftWeek, $this> */
     public function shiftWeek(): BelongsTo
     {

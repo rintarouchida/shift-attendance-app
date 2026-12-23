@@ -3,8 +3,11 @@
 use App\Http\Controllers\AvailabilityController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\RegistrationController;
+use App\Http\Controllers\ShiftBoardController;
+use App\Http\Controllers\ShiftController;
 use App\Http\Controllers\ShiftWeekController;
 use App\Http\Controllers\StaffController;
+use App\Http\Controllers\StaffingRequirementController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/dashboard')->name('home');
@@ -26,6 +29,15 @@ Route::middleware('auth')->group(function () {
 
     Route::get('shift-weeks', [ShiftWeekController::class, 'index'])->name('shift-weeks.index');
     Route::put('shift-weeks/{weekStart}/deadline', [ShiftWeekController::class, 'updateDeadline'])->name('shift-weeks.deadline.update');
+
+    Route::get('staffing-requirements', [StaffingRequirementController::class, 'edit'])->name('staffing-requirements.edit');
+    Route::put('staffing-requirements', [StaffingRequirementController::class, 'update'])->name('staffing-requirements.update');
+
+    Route::get('shift-board/{weekStart?}', [ShiftBoardController::class, 'show'])->name('shift-board.show');
+    Route::put('shift-board/{weekStart}', [ShiftBoardController::class, 'update'])->name('shift-board.update');
+    Route::post('shift-board/{weekStart}/preview', [ShiftBoardController::class, 'preview'])->name('shift-board.preview');
+
+    Route::get('shifts/{weekStart?}', [ShiftController::class, 'index'])->name('shifts.index');
 
     Route::get('availabilities', [AvailabilityController::class, 'index'])->name('availabilities.index');
     Route::get('availabilities/{shiftWeek}', [AvailabilityController::class, 'edit'])->name('availabilities.edit');

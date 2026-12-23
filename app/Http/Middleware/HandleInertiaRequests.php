@@ -2,7 +2,9 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Shift;
 use App\Models\ShiftWeek;
+use App\Models\StaffingRequirement;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -45,6 +47,8 @@ class HandleInertiaRequests extends Middleware
                 'can' => [
                     'viewStaff' => $request->user()?->can('viewAny', User::class) ?? false,
                     'manageDeadlines' => $request->user()?->can('manageDeadlines', ShiftWeek::class) ?? false,
+                    'manageShifts' => $request->user()?->can('manage', Shift::class) ?? false,
+                    'manageRequirements' => $request->user()?->can('manage', StaffingRequirement::class) ?? false,
                     'submitAvailability' => $request->user()?->can('submitAny', ShiftWeek::class) ?? false,
                 ],
             ],
