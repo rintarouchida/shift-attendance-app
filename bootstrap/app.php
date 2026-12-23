@@ -17,6 +17,10 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->encryptCookies(except: ['appearance', 'sidebar_state']);
 
+        // 打刻画面は何日も開いたままにするため、セッションに依存する CSRF トークンを使わない。
+        // 代わりに、SameSite=Strict の端末 Cookie とPINで守る
+        $middleware->validateCsrfTokens(except: ['punch']);
+
         $middleware->web(append: [
             EnsureUserIsActive::class,
             HandleAppearance::class,

@@ -3,6 +3,7 @@ import { TriangleAlert } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import FlashMessage from '@/components/flash-message';
 import InputError from '@/components/input-error';
+import PeriodNavigation from '@/components/period-navigation';
 import ShiftCellDialog from '@/components/shift-cell-dialog';
 import StaffingTable from '@/components/staffing-table';
 import { Badge } from '@/components/ui/badge';
@@ -15,7 +16,6 @@ import {
     DialogFooter,
     DialogTitle,
 } from '@/components/ui/dialog';
-import WeekNavigation from '@/components/week-navigation';
 import AppLayout from '@/layouts/app-layout';
 import { formatDay, formatTimeRange } from '@/lib/dates';
 import { postJson, ValidationError } from '@/lib/http';
@@ -161,7 +161,7 @@ function Board({ week, version, staff, shifts: saved, analysis }: Props) {
             <FlashMessage />
 
             <div className="flex flex-wrap items-center gap-4">
-                <WeekNavigation
+                <PeriodNavigation
                     label={week.label}
                     previous={show(week.previous)}
                     next={show(week.next)}
