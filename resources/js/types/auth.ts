@@ -21,6 +21,7 @@ export type Auth = {
         manageDeadlines: boolean;
         manageShifts: boolean;
         manageRequirements: boolean;
+        reviewCorrections: boolean;
         manageTerminals: boolean;
         submitAvailability: boolean;
     };

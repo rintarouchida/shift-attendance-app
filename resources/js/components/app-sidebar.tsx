@@ -5,6 +5,8 @@ import {
     CalendarDays,
     CalendarPlus,
     Clock,
+    FilePenLine,
+    ClipboardCheck,
     LayoutGrid,
     TabletSmartphone,
     UserCheck,
@@ -25,6 +27,8 @@ import {
 import { dashboard } from '@/routes';
 import { index as attendancesIndex } from '@/routes/attendances';
 import { index as availabilitiesIndex } from '@/routes/availabilities';
+import { index as reviewsIndex } from '@/routes/correction-reviews';
+import { index as correctionsIndex } from '@/routes/corrections';
 import { index as terminalsIndex } from '@/routes/punch-terminals';
 import { show as shiftBoard } from '@/routes/shift-board';
 import { index as shiftWeeksIndex } from '@/routes/shift-weeks';
@@ -35,11 +39,6 @@ import type { NavItem } from '@/types';
 
 const mainNavItems: NavItem[] = [
     {
-        title: 'ダッシュボード',
-        href: dashboard(),
-        icon: LayoutGrid,
-    },
-    {
         title: 'シフト',
         href: shiftsIndex(),
         icon: CalendarDays,
@@ -48,6 +47,11 @@ const mainNavItems: NavItem[] = [
         title: '自分の勤怠',
         href: attendancesIndex(),
         icon: Clock,
+    },
+    {
+        title: '打刻修正の申請',
+        href: correctionsIndex(),
+        icon: FilePenLine,
     },
 ];
 
@@ -75,6 +79,12 @@ const deadlineNavItem: NavItem = {
     icon: CalendarClock,
 };
 
+const reviewNavItem: NavItem = {
+    title: '打刻修正の承認',
+    href: reviewsIndex(),
+    icon: ClipboardCheck,
+};
+
 const terminalNavItem: NavItem = {
     title: '打刻端末',
     href: terminalsIndex(),
@@ -90,11 +100,17 @@ const staffNavItem: NavItem = {
 export function AppSidebar() {
     const { auth } = usePage().props;
     const items = [
+        {
+            title: auth.can.reviewCorrections ? 'ダッシュボード' : 'マイページ',
+            href: dashboard(),
+            icon: LayoutGrid,
+        },
         ...mainNavItems,
         ...(auth.can.submitAvailability ? [availabilityNavItem] : []),
         ...(auth.can.manageShifts ? [shiftBoardNavItem] : []),
         ...(auth.can.manageDeadlines ? [deadlineNavItem] : []),
         ...(auth.can.manageRequirements ? [requirementNavItem] : []),
+        ...(auth.can.reviewCorrections ? [reviewNavItem] : []),
         ...(auth.can.viewStaff ? [staffNavItem] : []),
         ...(auth.can.manageTerminals ? [terminalNavItem] : []),
     ];

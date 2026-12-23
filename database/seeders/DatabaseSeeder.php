@@ -173,17 +173,19 @@ class DatabaseSeeder extends Seeder
         }
     }
 
-    /** 昨日までに終わったシフトの分だけ、数分ずれた打刻を作る。 */
+    /** 始まっているシフトの分だけ、数分ずれた打刻を作る。まだ終わっていなければ勤務中にする。 */
     private function attendances(PunchTerminal $terminal): void
     {
-        $shifts = Shift::where('start_at', '<', today())->where('end_at', '<=', now())->orderBy('id')->get();
+        $shifts = Shift::where('start_at', '<=', now())->orderBy('id')->get();
 
         foreach ($shifts as $n => $shift) {
+            $clockOut = $shift->end_at->addMinutes($n % 6);
+
             Attendance::create([
                 'user_id' => $shift->user_id,
                 'work_date' => $shift->start_at->toDateString(),
                 'clock_in_at' => $shift->start_at->subMinutes($n % 8),
-                'clock_out_at' => $shift->end_at->addMinutes($n % 6),
+                'clock_out_at' => $clockOut <= now() ? $clockOut : null,
                 'punch_terminal_id' => $terminal->id,
             ]);
         }

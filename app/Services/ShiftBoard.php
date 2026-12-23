@@ -21,6 +21,29 @@ class ShiftBoard
      */
     public function analyze(CarbonImmutable $monday, ?ShiftWeek $week, array $shifts): array
     {
+        return [
+            'staffing' => $this->calculateStaffing($monday, $shifts),
+            'outside' => $this->outside($week, $shifts),
+        ];
+    }
+
+    /**
+     * 保存済みのシフトでの人員不足。
+     *
+     * @return array{days: list<array{date: string, hours: list<array{required: int, placed: int}>}>, shortage_hours: int}
+     */
+    public function staffing(CarbonImmutable $monday, ?ShiftWeek $week): array
+    {
+        return $this->calculateStaffing($monday, array_values($week?->shifts()->get()
+            ->map(fn (Shift $shift): array => ['start_at' => $shift->start_at, 'end_at' => $shift->end_at])->all() ?? []));
+    }
+
+    /**
+     * @param  list<array{start_at: CarbonImmutable, end_at: CarbonImmutable, ...}>  $shifts
+     * @return array{days: list<array{date: string, hours: list<array{required: int, placed: int}>}>, shortage_hours: int}
+     */
+    private function calculateStaffing(CarbonImmutable $monday, array $shifts): array
+    {
         $requirements = [];
         foreach (StaffingRequirement::all() as $row) {
             $requirements[$row->day_of_week][$row->hour] = $row->required_count;
@@ -31,10 +54,7 @@ class ShiftBoard
             ->map(fn (Shift $shift): array => ['start_at' => $shift->start_at, 'end_at' => $shift->end_at])
             ->values()->all();
 
-        return [
-            'staffing' => $this->staffing->calculate($monday, $requirements, [...$carriedOver, ...$shifts]),
-            'outside' => $this->outside($week, $shifts),
-        ];
+        return $this->staffing->calculate($monday, $requirements, [...$carriedOver, ...$shifts]);
     }
 
     /**
