@@ -39,7 +39,7 @@ class CorrectionReviewController extends Controller
         Gate::authorize('review', $correction);
         $this->service->approve($correction, $request->user());
 
-        return to_route('correction-reviews.index')->with('message', '申請を承認し、勤怠に反映しました。');
+        return to_route('correction-reviews.index')->with('message', '申請を承認し、出退勤の記録を直しました。');
     }
 
     public function reject(Request $request, AttendanceCorrection $correction): RedirectResponse

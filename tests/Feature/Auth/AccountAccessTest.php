@@ -25,7 +25,7 @@ test('5回失敗すると、正しいパスワードでもロックされる', f
 
     $this->post(route('login.store'), ['email' => $user->email, 'password' => 'password'])
         ->assertSessionHasErrors('email');
-    expect(session('errors')->first('email'))->toContain('試行回数が多すぎます');
+    expect(session('errors')->first('email'))->toContain('ログインを何度も試したため');
 
     $this->assertGuest();
 });
@@ -61,5 +61,5 @@ test('パスワード再設定のメールは日本語で、暗号化してキ�
 
 test('権限がないときの画面は、日本語で表示する', function () {
     $this->actingAs(User::factory()->create())->get(route('staff.index'))
-        ->assertForbidden()->assertSee('この操作をする権限がありません。');
+        ->assertForbidden()->assertSee('あなたのアカウントでは、この操作はできません。');
 });

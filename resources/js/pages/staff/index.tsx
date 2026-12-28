@@ -67,7 +67,7 @@ export default function StaffIndex({
                 <section>
                     <Heading
                         title="スタッフを招待"
-                        description="登録用のリンクをメールで送ります。リンクの有効期限は72時間です"
+                        description="登録用のリンクをメールで送ります。リンクは72時間（3日間）使えます"
                     />
                     <Form
                         {...store.form()}
@@ -91,7 +91,7 @@ export default function StaffIndex({
                                     <InputError message={errors.email} />
                                 </div>
                                 <div className="grid gap-2">
-                                    <Label htmlFor="role">ロール</Label>
+                                    <Label htmlFor="role">役割</Label>
                                     <RoleSelect
                                         id="role"
                                         roles={invitableRoles}
@@ -122,10 +122,10 @@ export default function StaffIndex({
                                             メールアドレス
                                         </th>
                                         <th className="px-4 py-3 font-medium">
-                                            ロール
+                                            役割
                                         </th>
                                         <th className="px-4 py-3 font-medium">
-                                            有効期限
+                                            いつまで使えるか
                                         </th>
                                         <th className="px-4 py-3">
                                             <span className="sr-only">
@@ -170,7 +170,7 @@ export default function StaffIndex({
                                                             )
                                                         }
                                                     >
-                                                        再送
+                                                        もう一度送る
                                                     </Button>
                                                 )}
                                             </td>
@@ -198,7 +198,7 @@ export default function StaffIndex({
                                         メールアドレス
                                     </th>
                                     <th className="px-4 py-3 font-medium">
-                                        ロール
+                                        役割
                                     </th>
                                     <th className="px-4 py-3 font-medium">
                                         状態
@@ -239,8 +239,8 @@ export default function StaffIndex({
                                                 }
                                             >
                                                 {user.is_active
-                                                    ? '在籍'
-                                                    : '無効'}
+                                                    ? '利用中'
+                                                    : '利用停止中'}
                                             </Badge>
                                         </td>
                                         <td className="space-x-2 px-4 py-3 text-right whitespace-nowrap">
@@ -263,7 +263,7 @@ export default function StaffIndex({
                                                         setTarget(user)
                                                     }
                                                 >
-                                                    無効化
+                                                    利用を停止
                                                 </Button>
                                             )}
                                             {user.can.reactivate && (
@@ -280,7 +280,7 @@ export default function StaffIndex({
                                                         )
                                                     }
                                                 >
-                                                    無効化を取り消す
+                                                    利用を再開
                                                 </Button>
                                             )}
                                         </td>
@@ -298,10 +298,10 @@ export default function StaffIndex({
             >
                 <DialogContent>
                     <DialogTitle>
-                        {target?.name}さんを無効化しますか？
+                        {target?.name}さんの利用を停止しますか？
                     </DialogTitle>
                     <DialogDescription>
-                        ログインと打刻ができなくなります。過去の勤怠は残ります。あとから取り消せます。
+                        ログインと、出勤・退勤の記録ができなくなります。これまでの記録は残ります。あとから利用を再開できます。
                     </DialogDescription>
                     <DialogFooter>
                         <DialogClose asChild>
@@ -322,7 +322,7 @@ export default function StaffIndex({
                                 )
                             }
                         >
-                            無効化する
+                            利用を停止する
                         </Button>
                     </DialogFooter>
                 </DialogContent>

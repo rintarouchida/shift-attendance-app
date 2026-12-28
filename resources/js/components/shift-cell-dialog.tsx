@@ -62,7 +62,7 @@ export default function ShiftCellDialog({
                 </DialogTitle>
                 <DialogDescription>
                     {staff.has_submitted === null
-                        ? '希望の提出がないロールです。'
+                        ? 'シフト希望を出さない人（店長・オーナー）です。'
                         : !staff.has_submitted
                           ? '希望は未提出です。'
                           : wishes.length === 0
@@ -148,7 +148,7 @@ export default function ShiftCellDialog({
                         >
                             キャンセル
                         </Button>
-                        <Button type="submit">ボードに反映</Button>
+                        <Button type="submit">シフト表に入れる</Button>
                     </DialogFooter>
                 </form>
             </DialogContent>

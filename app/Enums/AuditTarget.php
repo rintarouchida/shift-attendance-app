@@ -33,10 +33,10 @@ enum AuditTarget: string
     {
         return match ($this) {
             self::Shift => 'シフト',
-            self::Attendance => '打刻',
-            self::Correction => '打刻修正の申請',
+            self::Attendance => '出退勤',
+            self::Correction => '出退勤の修正申請',
             self::Wage => '時給',
-            self::Role => 'ロール',
+            self::Role => '役割',
         };
     }
 

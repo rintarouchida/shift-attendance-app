@@ -25,7 +25,7 @@ test('オーナーは、だれが何をどう変えたかを新しい順に見�
 
     expect($response->inertiaProps('logs'))->toHaveCount(3)
         ->and($response->inertiaProps('logs.0'))->toMatchArray([
-            'actor' => $this->staff->name, 'action' => '変更', 'target' => '打刻', 'subject' => $this->staff->name,
+            'actor' => $this->staff->name, 'action' => '変更', 'target' => '出退勤', 'subject' => $this->staff->name,
             'changes' => [['label' => '退勤', 'before' => null, 'after' => '2026-12-23 05:00:00']],
         ])
         ->and($response->inertiaProps('logs.2.changes'))->toContain(['label' => '時給', 'before' => null, 'after' => '1,200円'])

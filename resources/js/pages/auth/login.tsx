@@ -32,9 +32,9 @@ export default function Login({
 
             {demoAccounts.length > 0 && (
                 <section className="mb-6 space-y-3 rounded-lg border p-4 text-sm">
-                    <h2 className="font-medium">デモ環境です</h2>
+                    <h2 className="font-medium">お試し版です</h2>
                     <p className="text-muted-foreground">
-                        役割を選ぶとログインできます。データは毎日深夜に元へ戻ります。ほかの人にも見えるため、実在する人の名前やメールアドレスは入力しないでください。
+                        役割を選ぶとログインできます。入力した内容は、毎日夜中に消えて最初の状態に戻ります。ほかの人にも見えるため、本当の名前やメールアドレスは入力しないでください。
                     </p>
                     <ul className="space-y-2">
                         {demoAccounts.map((account) => (
@@ -119,7 +119,7 @@ export default function Login({
                                     tabIndex={3}
                                 />
                                 <Label htmlFor="remember">
-                                    ログイン状態を保持する
+                                    ログインしたままにする
                                 </Label>
                             </div>
 

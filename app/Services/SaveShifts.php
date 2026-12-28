@@ -69,7 +69,7 @@ class SaveShifts
             $shift = $item['id'] === null ? new Shift(['shift_week_id' => $week->id]) : $existing->pull($item['id']);
 
             if ($shift === null || ($shift->exists && $shift->user_id !== $item['user_id'])) {
-                throw ValidationException::withMessages(['shifts' => 'シフトの指定が正しくありません。画面を読み込み直してください。']);
+                throw ValidationException::withMessages(['shifts' => 'シフトをうまく保存できませんでした。画面を読み込み直してください。']);
             }
 
             $shift->fill(['user_id' => $item['user_id'], 'start_at' => $item['start_at'], 'end_at' => $item['end_at']]);

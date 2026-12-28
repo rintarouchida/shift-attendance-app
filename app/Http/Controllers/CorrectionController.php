@@ -48,6 +48,6 @@ class CorrectionController extends Controller
             $request->string('reason')->toString(),
         );
 
-        return to_route('corrections.index')->with('message', '打刻の修正を申請しました。結果はメールで届きます。');
+        return to_route('corrections.index')->with('message', '出退勤の修正を申請しました。結果はメールで届きます。');
     }
 }

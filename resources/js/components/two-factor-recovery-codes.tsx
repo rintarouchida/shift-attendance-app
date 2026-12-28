@@ -57,10 +57,10 @@ export default function TwoFactorRecoveryCodes({
             <CardHeader>
                 <CardTitle className="flex gap-3">
                     <LockKeyhole className="size-4" aria-hidden="true" />
-                    リカバリーコード
+                    予備のコード
                 </CardTitle>
                 <CardDescription>
-                    認証アプリを使えなくなったときに、ログインするためのコードです。安全な場所に保管してください。
+                    スマホをなくしたときなど、認証アプリが使えないときにログインするためのコードです。紙に書くなどして、ほかの人に見られない場所に保管してください。
                 </CardDescription>
             </CardHeader>
             <CardContent>
@@ -111,7 +111,7 @@ export default function TwoFactorRecoveryCodes({
                                     ref={codesSectionRef}
                                     className="grid gap-1 rounded-lg bg-muted p-4 font-mono text-sm"
                                     role="list"
-                                    aria-label="リカバリーコード"
+                                    aria-label="予備のコード"
                                 >
                                     {recoveryCodesList.length ? (
                                         recoveryCodesList.map((code, index) => (
@@ -147,8 +147,8 @@ export default function TwoFactorRecoveryCodes({
                                         コードは1つにつき1回だけ使えます。足りなくなったら、上の
                                         <span className="font-bold">
                                             「作り直す」
-                                        </span>{' '}
-                                        above.
+                                        </span>
+                                        を押してください。
                                     </p>
                                 </div>
                             </>

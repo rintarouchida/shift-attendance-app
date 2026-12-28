@@ -24,9 +24,8 @@ export default function TwoFactorChallenge() {
     }>(() => {
         if (showRecoveryInput) {
             return {
-                title: 'リカバリーコード',
-                description:
-                    '保管しているリカバリーコードを1つ入力してください',
+                title: '予備のコード',
+                description: '保管している予備のコードを1つ入力してください',
                 toggleText: '認証アプリの番号を使う',
             };
         }
@@ -34,7 +33,7 @@ export default function TwoFactorChallenge() {
         return {
             title: '2段階認証',
             description: '認証アプリに表示された番号を入力してください',
-            toggleText: 'リカバリーコードを使う',
+            toggleText: '予備のコードを使う',
         };
     }, [showRecoveryInput]);
 
@@ -65,7 +64,7 @@ export default function TwoFactorChallenge() {
                                     <Input
                                         name="recovery_code"
                                         type="text"
-                                        placeholder="リカバリーコード"
+                                        placeholder="予備のコード"
                                         autoFocus={showRecoveryInput}
                                         required
                                     />

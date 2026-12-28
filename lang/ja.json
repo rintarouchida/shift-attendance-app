@@ -1,14 +1,14 @@
 {
     "Hello!": "こんにちは",
-    "Whoops!": "エラーが発生しました",
+    "Whoops!": "うまくいきませんでした",
     "Regards,": "よろしくお願いいたします。",
-    "If you're having trouble clicking the \":actionText\" button, copy and paste the URL below\ninto your web browser:": "「:actionText」ボタンを押せない場合は、次のURLをブラウザに貼り付けて開いてください。",
+    "If you're having trouble clicking the \":actionText\" button, copy and paste the URL below\ninto your web browser:": "「:actionText」ボタンを押せない場合は、次のアドレスをコピーして、ブラウザ（SafariやChromeなど）で開いてください。",
     "All rights reserved.": "All rights reserved.",
-    "This action is unauthorized.": "この操作をする権限がありません。",
-    "Forbidden": "この画面を開く権限がありません。",
+    "This action is unauthorized.": "あなたのアカウントでは、この操作はできません。",
+    "Forbidden": "あなたのアカウントでは、この画面を開けません。",
     "Not Found": "ページが見つかりません。",
-    "Page Expired": "ページの有効期限が切れました。読み込み直してください。",
+    "Page Expired": "時間がたったため、続けられなくなりました。画面を読み込み直してください。",
     "Too Many Requests": "操作の回数が多すぎます。しばらく待ってから、もう一度お試しください。",
-    "Server Error": "サーバーでエラーが発生しました。",
-    "Service Unavailable": "ただいまメンテナンス中です。しばらく待ってから、もう一度お試しください。"
+    "Server Error": "うまく動きませんでした。しばらく待ってから、もう一度お試しください。",
+    "Service Unavailable": "ただいま点検中のため、使えません。しばらく待ってから、もう一度お試しください。"
 }

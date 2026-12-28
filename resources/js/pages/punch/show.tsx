@@ -126,7 +126,7 @@ export default function PunchShow({ terminalName, serverTime }: Props) {
                         ? `${result.name}さん、${result.time}に出勤しました`
                         : `${result.name}さん、${result.time}に退勤しました`,
                 detail: result.has_forgotten
-                    ? '前回の退勤が記録されていません。打刻の修正を申請してください。'
+                    ? '前回の退勤が記録されていません。ログインして、出退勤の修正を申請してください。'
                     : undefined,
             });
             reset();
@@ -140,7 +140,7 @@ export default function PunchShow({ terminalName, serverTime }: Props) {
                 router.reload();
                 setMessage({
                     tone: 'error',
-                    title: '通信に失敗しました。打刻できたか分からないときは、もう一度押して確認してください。',
+                    title: 'インターネットにうまくつながりませんでした。記録できたか分からないときは、もう一度押して確認してください。',
                 });
             }
         } finally {
@@ -152,7 +152,7 @@ export default function PunchShow({ terminalName, serverTime }: Props) {
 
     return (
         <main className="grid min-h-svh grid-cols-1 gap-8 p-6 select-none md:grid-cols-2 lg:p-10">
-            <Head title="打刻" />
+            <Head title="出勤・退勤" />
 
             <section className="flex flex-col justify-between gap-6">
                 <p className="text-muted-foreground">{terminalName}</p>
@@ -169,7 +169,7 @@ export default function PunchShow({ terminalName, serverTime }: Props) {
                 >
                     <p className="text-xl font-semibold">
                         {message?.title ??
-                            'スタッフ番号とPINを入力してください'}
+                            'スタッフ番号と暗証番号を入力してください'}
                     </p>
                     {message?.detail && (
                         <p className="mt-2">{message.detail}</p>
@@ -186,7 +186,7 @@ export default function PunchShow({ terminalName, serverTime }: Props) {
                         onSelect={() => setField('code')}
                     />
                     <Display
-                        label="PIN"
+                        label="暗証番号"
                         value={'●'.repeat(pin.length)}
                         active={field === 'pin'}
                         onSelect={() => setField('pin')}
@@ -202,7 +202,7 @@ export default function PunchShow({ terminalName, serverTime }: Props) {
                         ),
                     )}
                     <Key onClick={reset}>
-                        <span className="text-base">クリア</span>
+                        <span className="text-base">全部消す</span>
                     </Key>
                     <Key onClick={() => press('0')}>0</Key>
                     <Key onClick={erase} label="1文字消す">

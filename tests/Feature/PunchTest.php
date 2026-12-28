@@ -75,14 +75,14 @@ test('PINを5回間違えると、その番号だけを5分間ロックする', 
     User::factory()->create(['staff_code' => '2002', 'pin_hash' => '5678']);
 
     foreach (range(1, 4) as $i) {
-        punch('clock_in', ['pin' => '0000'])->assertJsonValidationErrors(['pin' => '正しくありません']);
+        punch('clock_in', ['pin' => '0000'])->assertJsonValidationErrors(['pin' => 'まちがっています']);
     }
-    punch('clock_in', ['pin' => '0000'])->assertJsonValidationErrors(['pin' => 'ロック']);
-    punch('clock_in')->assertJsonValidationErrors(['pin' => 'ロック']);
+    punch('clock_in', ['pin' => '0000'])->assertJsonValidationErrors(['pin' => '今は使えません']);
+    punch('clock_in')->assertJsonValidationErrors(['pin' => '今は使えません']);
     punch('clock_in', ['staff_code' => '2002', 'pin' => '5678'])->assertOk();
 
     $this->travel(299)->seconds();
-    punch('clock_in')->assertJsonValidationErrors(['pin' => 'ロック']);
+    punch('clock_in')->assertJsonValidationErrors(['pin' => '今は使えません']);
     $this->travel(2)->seconds();
     punch('clock_in')->assertOk();
 });

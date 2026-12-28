@@ -57,7 +57,7 @@ class SaveShiftsRequest extends FormRequest
             $monday = $this->monday();
 
             if ($monday->addWeek() <= now()) {
-                $validator->errors()->add('shifts', '終わった週のシフトは変更できません。');
+                $validator->errors()->add('shifts', 'もう終わった週のシフトは変更できません。');
 
                 return;
             }
@@ -70,7 +70,7 @@ class SaveShiftsRequest extends FormRequest
 
                 // 無効化された人は、すでに入っているシフトを残すことだけできる
                 if ($user === null || ($item['id'] === null && ! $user->is_active)) {
-                    $validator->errors()->add('shifts', ($user->name ?? '存在しない人').'を新しいシフトに入れることはできません。');
+                    $validator->errors()->add('shifts', ($user->name ?? '登録されていない人').'は、今は新しいシフトに入れられません。');
 
                     return;
                 }
@@ -115,8 +115,8 @@ class SaveShiftsRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'shifts.*.date.*' => '対象の週の日付を指定してください。',
-            'shifts.*.end.different' => '開始と終了に同じ時刻は指定できません。',
+            'shifts.*.date.*' => '表示している週の中の日付を選んでください。',
+            'shifts.*.end.different' => '開始と終了に同じ時刻は入力できません。',
         ];
     }
 

@@ -9,7 +9,9 @@ import SettingsLayout from '@/layouts/settings/layout';
 import { edit, update } from '@/routes/pin';
 import type { BreadcrumbItem } from '@/types';
 
-const breadcrumbs: BreadcrumbItem[] = [{ title: '打刻用PIN', href: edit() }];
+const breadcrumbs: BreadcrumbItem[] = [
+    { title: '出退勤の暗証番号', href: edit() },
+];
 
 const pinInputProps = {
     inputMode: 'numeric',
@@ -21,14 +23,14 @@ const pinInputProps = {
 export default function Pin() {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
-            <Head title="打刻用PIN" />
+            <Head title="出退勤の暗証番号" />
 
             <SettingsLayout lockedInDemo>
                 <div className="space-y-6">
                     <Heading
                         variant="small"
-                        title="打刻用PINの変更"
-                        description="店舗の端末で打刻するときに使う、4桁の数字です"
+                        title="出退勤の暗証番号の変更"
+                        description="店舗の端末で、出勤と退勤を記録するときに使う、4桁の数字です"
                     />
                     <Form
                         {...update.form()}
@@ -54,7 +56,7 @@ export default function Pin() {
                                     />
                                 </div>
                                 <div className="grid gap-2">
-                                    <Label htmlFor="pin">新しいPIN</Label>
+                                    <Label htmlFor="pin">新しい暗証番号</Label>
                                     <PasswordInput
                                         id="pin"
                                         name="pin"
@@ -64,7 +66,7 @@ export default function Pin() {
                                 </div>
                                 <div className="grid gap-2">
                                     <Label htmlFor="pin_confirmation">
-                                        新しいPIN（確認）
+                                        新しい暗証番号（確認）
                                     </Label>
                                     <PasswordInput
                                         id="pin_confirmation"

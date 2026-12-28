@@ -19,7 +19,7 @@ type Props = {
 };
 
 const breadcrumbs: BreadcrumbItem[] = [
-    { title: '打刻修正の承認', href: index() },
+    { title: '修正申請の確認', href: index() },
 ];
 
 export default function CorrectionReviewsIndex({ pending, reviewed }: Props) {
@@ -39,7 +39,7 @@ export default function CorrectionReviewsIndex({ pending, reviewed }: Props) {
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
-            <Head title="打刻修正の承認" />
+            <Head title="修正申請の確認" />
 
             <div className="space-y-10 p-6">
                 <div className="space-y-2">
@@ -49,12 +49,12 @@ export default function CorrectionReviewsIndex({ pending, reviewed }: Props) {
 
                 <section>
                     <Heading
-                        title="未処理の申請"
-                        description="承認すると、申請された時刻で勤怠が確定します。結果は申請した人にメールで届きます"
+                        title="確認待ちの申請"
+                        description="承認すると、出退勤の記録が申請された時刻に変わります。結果は申請した人にメールで届きます"
                     />
                     {pending.length === 0 ? (
                         <p className="text-sm text-muted-foreground">
-                            未処理の申請はありません。
+                            確認待ちの申請はありません。
                         </p>
                     ) : (
                         <ul className="divide-y rounded-lg border">
@@ -72,7 +72,7 @@ export default function CorrectionReviewsIndex({ pending, reviewed }: Props) {
                                         </p>
                                         <p className="tabular-nums">
                                             <span className="text-muted-foreground">
-                                                {row.current ?? '打刻なし'}{' '}
+                                                {row.current ?? '記録なし'}{' '}
                                                 →{' '}
                                             </span>
                                             {row.requested}
@@ -103,7 +103,7 @@ export default function CorrectionReviewsIndex({ pending, reviewed }: Props) {
                                         </div>
                                     ) : (
                                         <p className="text-muted-foreground">
-                                            自分の申請は、ほかの管理者が処理します
+                                            自分の申請は、ほかの店長かオーナーが確認します
                                         </p>
                                     )}
                                 </li>
@@ -113,10 +113,10 @@ export default function CorrectionReviewsIndex({ pending, reviewed }: Props) {
                 </section>
 
                 <section>
-                    <Heading title="最近の処理" />
+                    <Heading title="最近確認した申請" />
                     {reviewed.length === 0 ? (
                         <p className="text-sm text-muted-foreground">
-                            処理した申請はまだありません。
+                            確認した申請はまだありません。
                         </p>
                     ) : (
                         <div className="overflow-x-auto rounded-lg border">
@@ -127,8 +127,8 @@ export default function CorrectionReviewsIndex({ pending, reviewed }: Props) {
                                             '申請者',
                                             '申請内容',
                                             '結果',
-                                            '処理した人',
-                                            '処理日時',
+                                            '確認した人',
+                                            '確認した日時',
                                         ].map((title) => (
                                             <th
                                                 key={title}

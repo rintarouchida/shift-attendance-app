@@ -27,9 +27,9 @@ class CorrectionReviewed extends Notification implements ShouldQueue
         $result = $this->correction->status === CorrectionStatus::Approved ? '承認されました' : '却下されました';
 
         return (new MailMessage)
-            ->subject('【'.config('app.name').'】打刻修正の申請が'.$result)
+            ->subject('【'.config('app.name').'】出退勤の修正申請が'.$result)
             ->greeting($notifiable->name.'さん')
-            ->line('打刻修正の申請が'.$result.'。')
+            ->line('出退勤の修正申請が'.$result.'。')
             ->line('申請内容：'.$this->correction->label())
             ->action('申請を確認する', route('corrections.index'));
     }

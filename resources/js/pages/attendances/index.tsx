@@ -26,12 +26,14 @@ type Props = {
     total: { worked: number; night: number };
 };
 
-const breadcrumbs: BreadcrumbItem[] = [{ title: '自分の勤怠', href: index() }];
+const breadcrumbs: BreadcrumbItem[] = [
+    { title: '自分の出退勤', href: index() },
+];
 
 export default function AttendancesIndex({ month, attendances, total }: Props) {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
-            <Head title={`自分の勤怠 ${month.label}`} />
+            <Head title={`自分の出退勤 ${month.label}`} />
 
             <div className="max-w-2xl space-y-6 p-4">
                 <PeriodNavigation
@@ -52,7 +54,7 @@ export default function AttendancesIndex({ month, attendances, total }: Props) {
                     </div>
                     <div className="rounded-lg border p-4">
                         <dt className="text-sm text-muted-foreground">
-                            うち深夜（22〜5時）
+                            うち深夜（夜10時〜朝5時）
                         </dt>
                         <dd className="mt-1 text-lg font-semibold tabular-nums">
                             {formatMinutes(total.night)}
@@ -62,7 +64,7 @@ export default function AttendancesIndex({ month, attendances, total }: Props) {
 
                 {attendances.length === 0 ? (
                     <p className="text-sm text-muted-foreground">
-                        この月の打刻はありません。
+                        この月の出退勤の記録はありません。
                     </p>
                 ) : (
                     <ul className="divide-y rounded-lg border">
@@ -102,10 +104,10 @@ export default function AttendancesIndex({ month, attendances, total }: Props) {
                     </ul>
                 )}
                 <Button variant="outline" asChild>
-                    <Link href={create()}>打刻がない日の申請</Link>
+                    <Link href={create()}>記録がない日の申請</Link>
                 </Button>
                 <p className="text-xs text-muted-foreground">
-                    休憩は、出勤から退勤までが6時間を超えると45分、8時間を超えると60分を自動で差し引きます。
+                    休憩は、出勤から退勤までが6時間を超えると45分、8時間を超えると60分を勤務時間から自動で引きます。
                 </p>
             </div>
         </AppLayout>

@@ -69,7 +69,7 @@ class StaffController extends Controller
             'role' => Role::from($request->string('role')->toString()),
         ])->save());
 
-        return to_route('staff.show', $user)->with('message', 'ロールを変更しました。');
+        return to_route('staff.show', $user)->with('message', '役割を変更しました。');
     }
 
     public function deactivate(User $user): RedirectResponse
@@ -77,7 +77,7 @@ class StaffController extends Controller
         Gate::authorize('deactivate', $user);
         $user->forceFill(['is_active' => false])->save();
 
-        return to_route('staff.index')->with('message', $user->name.'さんを無効化しました。');
+        return to_route('staff.index')->with('message', $user->name.'さんの利用を停止しました。');
     }
 
     public function reactivate(User $user): RedirectResponse
@@ -85,7 +85,7 @@ class StaffController extends Controller
         Gate::authorize('reactivate', $user);
         $user->forceFill(['is_active' => true])->save();
 
-        return to_route('staff.index')->with('message', $user->name.'さんの無効化を取り消しました。');
+        return to_route('staff.index')->with('message', $user->name.'さんの利用を再開しました。');
     }
 
     /** 同じ適用開始日で登録し直すと、金額の訂正として上書きする。 */

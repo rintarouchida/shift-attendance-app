@@ -25,7 +25,7 @@ class CorrectionService
             User::whereKey($user->id)->lockForUpdate()->firstOrFail();
 
             if ($attendance?->corrections()->where('status', CorrectionStatus::Pending)->exists()) {
-                throw ValidationException::withMessages(['reason' => 'この打刻の修正は、すでに申請中です。結果が出てから申請してください。']);
+                throw ValidationException::withMessages(['reason' => 'この出退勤の記録は、すでに修正を申請中です。結果が出てから申請してください。']);
             }
 
             $this->ensureNoOverlap($user->id, $attendance?->id, $clockIn, $clockOut);
@@ -63,7 +63,7 @@ class CorrectionService
             $correction = AttendanceCorrection::whereKey($correction->id)->lockForUpdate()->firstOrFail();
 
             if ($correction->status !== CorrectionStatus::Pending) {
-                throw ValidationException::withMessages(['correction' => 'この申請は、すでに処理されています。']);
+                throw ValidationException::withMessages(['correction' => 'この申請は、すでに承認か却下がされています。']);
             }
 
             if ($status === CorrectionStatus::Approved) {
@@ -123,7 +123,7 @@ class CorrectionService
             ->exists();
 
         if ($overlaps) {
-            throw ValidationException::withMessages([$field => 'ほかの打刻と時間が重なっています。']);
+            throw ValidationException::withMessages([$field => 'ほかの出退勤の記録と時間が重なっています。']);
         }
     }
 }

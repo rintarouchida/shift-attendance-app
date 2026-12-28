@@ -88,7 +88,7 @@ function Board({ week, version, staff, shifts: saved, analysis }: Props) {
 
             if (method === 'get' && !prefetch) {
                 return window.confirm(
-                    '保存していない変更があります。破棄して移動しますか？',
+                    '保存していない変更があります。保存せずに移動しますか？',
                 );
             }
         });
@@ -124,7 +124,7 @@ function Board({ week, version, staff, shifts: saved, analysis }: Props) {
                 error instanceof ValidationError
                     ? error.messages
                     : [
-                          '人員不足の計算に失敗しました。通信状態を確認してください。',
+                          '人手が足りない時間を計算できませんでした。インターネットにつながっているか確認してください。',
                       ],
             );
         }
@@ -185,7 +185,7 @@ function Board({ week, version, staff, shifts: saved, analysis }: Props) {
                                 disabled={processing || !isDirty}
                                 onClick={() => save(false)}
                             >
-                                変更を保存して通知
+                                変更を保存してメールで知らせる
                             </Button>
                         ) : (
                             <>
@@ -221,8 +221,8 @@ function Board({ week, version, staff, shifts: saved, analysis }: Props) {
                 >
                     {shortage > 0 && <TriangleAlert className="size-4" />}
                     {shortage > 0
-                        ? `人員不足：合計 ${shortage}時間`
-                        : '人員不足はありません'}
+                        ? `人手が足りない時間：合計 ${shortage}時間`
+                        : '人手は足りています'}
                 </p>
                 <StaffingTable staffing={result.staffing} />
             </section>
@@ -235,7 +235,7 @@ function Board({ week, version, staff, shifts: saved, analysis }: Props) {
                     </span>
                     <span>
                         <span className="mr-1 inline-block size-3 rounded-sm bg-amber-500 align-middle" />
-                        希望の外に入れたシフト
+                        希望していない時間に入れたシフト
                     </span>
                     {!week.is_past && <span>マスを押すと入力できます</span>}
                 </p>
@@ -263,7 +263,7 @@ function Board({ week, version, staff, shifts: saved, analysis }: Props) {
                                         {person.name}
                                         <span className="mt-0.5 block text-xs font-normal text-muted-foreground">
                                             {!person.is_active
-                                                ? '無効'
+                                                ? '利用停止中'
                                                 : person.has_submitted === false
                                                   ? '希望未提出'
                                                   : person.role !== 'staff' &&
@@ -328,7 +328,10 @@ function Board({ week, version, staff, shifts: saved, analysis }: Props) {
                     </DialogDescription>
                     <ul className="list-disc space-y-1 pl-5 text-sm text-red-600 dark:text-red-400">
                         {shortage > 0 && (
-                            <li>人員不足が合計 {shortage}時間あります</li>
+                            <li>
+                                人手が足りない時間が、合計 {shortage}
+                                時間あります
+                            </li>
                         )}
                         {week.is_accepting && (
                             <li>
@@ -388,7 +391,7 @@ function BoardCell({
                         key={`${shift.id}-${shift.start}`}
                         title={
                             shift.is_outside
-                                ? '希望の外の時間帯です'
+                                ? '希望していない時間です'
                                 : undefined
                         }
                         className={cn(
@@ -400,7 +403,9 @@ function BoardCell({
                     >
                         {formatTimeRange(shift.start, shift.end)}
                         {shift.is_outside && (
-                            <span className="sr-only">（希望の外）</span>
+                            <span className="sr-only">
+                                （希望していない時間）
+                            </span>
                         )}
                     </span>
                 ))}

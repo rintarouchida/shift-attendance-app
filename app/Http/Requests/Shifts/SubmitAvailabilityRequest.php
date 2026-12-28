@@ -77,8 +77,8 @@ class SubmitAvailabilityRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'slots.*.date.*' => '対象の週の日付を指定してください。',
-            'slots.*.end.different' => '開始と終了に同じ時刻は指定できません。',
+            'slots.*.date.*' => '表示している週の中の日付を選んでください。',
+            'slots.*.end.different' => '開始と終了に同じ時刻は入力できません。',
         ];
     }
 

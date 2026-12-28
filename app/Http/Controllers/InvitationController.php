@@ -29,6 +29,6 @@ class InvitationController extends Controller
         Gate::authorize('resend', $invitation);
         $this->sender->resend($invitation);
 
-        return to_route('staff.index')->with('message', '招待メールを再送しました。以前のリンクは使えなくなります。');
+        return to_route('staff.index')->with('message', '招待メールをもう一度送りました。前に送ったリンクは、もう使えません。');
     }
 }

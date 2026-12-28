@@ -38,7 +38,7 @@ type Props = {
     options: { actors: Option[]; actions: Option[]; targets: Option[] };
 };
 
-const breadcrumbs: BreadcrumbItem[] = [{ title: '監査ログ', href: index() }];
+const breadcrumbs: BreadcrumbItem[] = [{ title: '操作の記録', href: index() }];
 
 export default function AuditLogsIndex({
     logs,
@@ -48,12 +48,12 @@ export default function AuditLogsIndex({
 }: Props) {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
-            <Head title="監査ログ" />
+            <Head title="操作の記録" />
 
             <div className="space-y-6 p-6">
                 <Heading
-                    title="監査ログ"
-                    description="シフト、打刻、時給、ロールの変更と、打刻修正の承認・却下の記録です"
+                    title="操作の記録"
+                    description="シフト、出退勤、時給、役割の変更と、出退勤の修正の承認・却下の記録です"
                 />
 
                 <Form
@@ -65,7 +65,7 @@ export default function AuditLogsIndex({
                         <>
                             <Filter
                                 name="actor"
-                                label="操作者"
+                                label="操作した人"
                                 value={filters.actor}
                                 options={options.actors}
                             />
@@ -102,7 +102,7 @@ export default function AuditLogsIndex({
                                 />
                             </div>
                             <Button type="submit" disabled={processing}>
-                                絞り込む
+                                しぼり込む
                             </Button>
                             <Button variant="ghost" asChild>
                                 <Link href={index()}>条件を消す</Link>
@@ -117,7 +117,7 @@ export default function AuditLogsIndex({
 
                 {logs.length === 0 ? (
                     <p className="text-sm text-muted-foreground">
-                        当てはまる記録はありません。
+                        条件に合う記録はありません。
                     </p>
                 ) : (
                     <div className="overflow-x-auto rounded-lg border">
@@ -126,11 +126,11 @@ export default function AuditLogsIndex({
                                 <tr>
                                     {[
                                         '日時',
-                                        '操作者',
+                                        '操作した人',
                                         '操作',
                                         '対象',
                                         '変更内容',
-                                        'IPアドレス',
+                                        '接続元（IPアドレス）',
                                     ].map((title) => (
                                         <th
                                             key={title}
@@ -148,7 +148,7 @@ export default function AuditLogsIndex({
                                             {log.created_at}
                                         </td>
                                         <td className="px-4 py-3 whitespace-nowrap">
-                                            {log.actor ?? 'システム'}
+                                            {log.actor ?? '自動の処理'}
                                         </td>
                                         <td className="px-4 py-3 whitespace-nowrap">
                                             {log.action}

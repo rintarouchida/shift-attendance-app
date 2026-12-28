@@ -30,6 +30,6 @@ class UpdateStaffingRequirementsRequest extends FormRequest
     /** @return array<string, string> */
     public function messages(): array
     {
-        return ['counts.*.*.*' => '必要人数は、0〜99の整数で入力してください。'];
+        return ['counts.*.*.*' => '必要な人数は、0〜99の整数で入力してください。'];
     }
 }

@@ -31,6 +31,6 @@ class SearchAuditLogRequest extends FormRequest
     /** @return array<string, string> */
     public function attributes(): array
     {
-        return ['actor' => '操作者', 'action' => '操作', 'target' => '対象', 'from' => '開始日', 'to' => '終了日'];
+        return ['actor' => '操作した人', 'action' => '操作', 'target' => '対象', 'from' => '開始日', 'to' => '終了日'];
     }
 }

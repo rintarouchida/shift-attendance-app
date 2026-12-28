@@ -31,7 +31,9 @@ type Terminal = {
 
 type Props = { isRegistered: boolean; terminals: Terminal[] };
 
-const breadcrumbs: BreadcrumbItem[] = [{ title: '打刻端末', href: index() }];
+const breadcrumbs: BreadcrumbItem[] = [
+    { title: '出退勤の端末', href: index() },
+];
 
 export default function PunchTerminalsIndex({
     isRegistered,
@@ -41,7 +43,7 @@ export default function PunchTerminalsIndex({
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
-            <Head title="打刻端末" />
+            <Head title="出退勤の端末" />
 
             <div className="space-y-10 p-6">
                 <FlashMessage />
@@ -49,13 +51,13 @@ export default function PunchTerminalsIndex({
                 <section>
                     <Heading
                         title="この端末を登録"
-                        description="店舗のタブレットでこの画面を開いて登録します。登録すると、この端末からはログアウトし、打刻画面に切り替わります"
+                        description="出勤と退勤を記録する端末（店舗に置くタブレットなど）を登録します。登録したい端末でこの画面を開いてください。登録すると自動でログアウトし、出退勤の画面に変わります"
                     />
                     {isRegistered ? (
                         <div className="flex items-center gap-4 text-sm">
                             <p>この端末は登録済みです。</p>
                             <Button variant="outline" asChild>
-                                <Link href={punch()}>打刻画面を開く</Link>
+                                <Link href={punch()}>出退勤の画面を開く</Link>
                             </Button>
                         </div>
                     ) : (
@@ -82,7 +84,7 @@ export default function PunchTerminalsIndex({
                                         className="mt-5.5"
                                         disabled={processing}
                                     >
-                                        登録して打刻画面を開く
+                                        登録して出退勤の画面を開く
                                     </Button>
                                 </>
                             )}
@@ -111,7 +113,7 @@ export default function PunchTerminalsIndex({
                                             登録日時
                                         </th>
                                         <th className="px-4 py-3 font-medium">
-                                            最後の打刻
+                                            最後に記録した日時
                                         </th>
                                         <th className="px-4 py-3">
                                             <span className="sr-only">
@@ -147,8 +149,8 @@ export default function PunchTerminalsIndex({
                                                     }
                                                 >
                                                     {terminal.is_revoked
-                                                        ? '無効'
-                                                        : '有効'}
+                                                        ? '利用停止中'
+                                                        : '利用中'}
                                                 </Badge>
                                             </td>
                                             <td className="px-4 py-3 tabular-nums">
@@ -166,7 +168,7 @@ export default function PunchTerminalsIndex({
                                                             setTarget(terminal)
                                                         }
                                                     >
-                                                        無効化
+                                                        利用を停止
                                                     </Button>
                                                 )}
                                             </td>
@@ -184,9 +186,11 @@ export default function PunchTerminalsIndex({
                 onOpenChange={(open) => !open && setTarget(null)}
             >
                 <DialogContent>
-                    <DialogTitle>{target?.name}を無効化しますか？</DialogTitle>
+                    <DialogTitle>
+                        {target?.name}の利用を停止しますか？
+                    </DialogTitle>
                     <DialogDescription>
-                        この端末では打刻できなくなります。もう一度使うには、端末で登録し直してください。過去の打刻は残ります。
+                        この端末では、出勤と退勤を記録できなくなります。もう一度使うには、端末で登録し直してください。これまでの記録は残ります。
                     </DialogDescription>
                     <DialogFooter>
                         <DialogClose asChild>
@@ -203,7 +207,7 @@ export default function PunchTerminalsIndex({
                                 )
                             }
                         >
-                            無効化する
+                            利用を停止する
                         </Button>
                     </DialogFooter>
                 </DialogContent>

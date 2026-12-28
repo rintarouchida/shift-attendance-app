@@ -61,7 +61,7 @@ class PunchClock
     {
         if ($working === null) {
             throw ValidationException::withMessages(['action' => $isForgotten
-                ? '前回の出勤から'.self::FORGOTTEN_AFTER_HOURS.'時間以上たっているため、退勤できません。打刻の修正を申請してください。'
+                ? '前回の出勤から'.self::FORGOTTEN_AFTER_HOURS.'時間以上たっているため、退勤できません。ログインして、出退勤の修正を申請してください。'
                 : '出勤の記録がありません。先に「出勤」を押してください。',
             ]);
         }

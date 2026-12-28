@@ -23,7 +23,7 @@ const sidebarNavItems: NavItem[] = [
         icon: null,
     },
     {
-        title: '打刻用PIN',
+        title: '出退勤の暗証番号',
         href: editPin(),
         icon: null,
     },
@@ -95,7 +95,7 @@ export default function SettingsLayout({
                                 role="note"
                                 className="rounded-lg border p-4 text-sm"
                             >
-                                デモ環境では、この画面の内容を変更できません。
+                                お試し版では、この画面の内容を変更できません。
                             </p>
                         )}
                         <fieldset

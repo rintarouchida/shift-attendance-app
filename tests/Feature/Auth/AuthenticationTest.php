@@ -93,7 +93,7 @@ class AuthenticationTest extends TestCase
         ]);
 
         $response->assertSessionHasErrors('email');
-        $this->assertStringContainsString('試行回数が多すぎます', session('errors')->first('email'));
+        $this->assertStringContainsString('ログインを何度も試したため', session('errors')->first('email'));
         $this->assertGuest();
     }
 }
