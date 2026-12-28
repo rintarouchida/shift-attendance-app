@@ -40,14 +40,14 @@ class StoreCorrectionRequest extends FormRequest
             $clockOut = $this->clockOut();
 
             if ($clockIn > now()) {
-                $validator->errors()->add('start', 'まだ来ていない時刻は申請できません。');
+                $validator->errors()->add('start', '未来の時刻は申請できません。');
             } elseif ($clockOut !== null && $clockOut > now()) {
-                $validator->errors()->add('end', 'まだ来ていない時刻は申請できません。');
+                $validator->errors()->add('end', '未来の時刻は申請できません。');
             } elseif ($clockOut === null && ($attendance?->clock_out_at !== null || $clockIn->addHours(PunchClock::FORGOTTEN_AFTER_HOURS) <= now())) {
                 // 退勤を空にできるのは、まだ勤務中のときだけ
                 $validator->errors()->add('end', '退勤時刻を入力してください。');
             } elseif ($attendance !== null && $clockIn->equalTo($attendance->clock_in_at) && $clockOut?->getTimestamp() === $attendance->clock_out_at?->getTimestamp()) {
-                $validator->errors()->add('start', '今の記録と同じ内容です。直したい時刻に変えてください。');
+                $validator->errors()->add('start', '現在設定されている時刻と違う時刻を入力してください。');
             }
         }];
     }

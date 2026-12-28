@@ -57,7 +57,7 @@ class SaveShiftsRequest extends FormRequest
             $monday = $this->monday();
 
             if ($monday->addWeek() <= now()) {
-                $validator->errors()->add('shifts', 'もう終わった週のシフトは変更できません。');
+                $validator->errors()->add('shifts', '過去のシフトは変更できません。');
 
                 return;
             }

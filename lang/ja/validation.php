@@ -39,7 +39,7 @@ return [
         'deadline' => '締め切り',
         'role' => '役割',
         'amount' => '時給',
-        'effective_from' => 'この時給が始まる日',
+        'effective_from' => '指定した時給の適用開始日',
         'pin' => '暗証番号',
     ],
 ];

@@ -22,7 +22,7 @@ class AuditLogPresenter
         'clock_out_at' => '退勤',
         'punch_terminal_id' => '使った端末の番号',
         'amount' => '時給',
-        'effective_from' => 'この時給が始まる日',
+        'effective_from' => '指定した時給の適用開始日',
         'role' => '役割',
         'status' => '状態',
         'attendance_id' => '出退勤の記録の番号',

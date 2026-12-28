@@ -111,7 +111,7 @@ export default function StaffShow({
                                 </div>
                                 <div className="grid w-44 gap-2">
                                     <Label htmlFor="effective_from">
-                                        この時給が始まる日
+                                        指定した時給の適用開始日
                                     </Label>
                                     <Input
                                         id="effective_from"
@@ -145,7 +145,7 @@ export default function StaffShow({
                                 <thead className="bg-muted/50 text-muted-foreground">
                                     <tr>
                                         <th className="px-4 py-3 font-medium">
-                                            この時給が始まる日
+                                            指定した時給の適用開始日
                                         </th>
                                         <th className="px-4 py-3 text-right font-medium">
                                             時給
