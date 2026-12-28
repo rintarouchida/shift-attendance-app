@@ -200,7 +200,7 @@ class DatabaseSeeder extends Seeder
             'user_id' => $staff[0]->id,
             'requested_clock_in_at' => $attendance->clock_in_at,
             'requested_clock_out_at' => $attendance->clock_out_at?->addMinutes(30),
-            'reason' => '閉店作業を手伝ったあと、退勤時刻を早く打刻してしまいました。',
+            'reason' => '閉店作業を手伝ったあと、退勤の時刻を早く記録してしまいました。',
             'status' => CorrectionStatus::Pending,
         ]);
 
@@ -211,7 +211,7 @@ class DatabaseSeeder extends Seeder
             'user_id' => $staff[3]->id,
             'requested_clock_in_at' => $forgotten->clock_in_at->setSecond(0),
             'requested_clock_out_at' => $forgotten->clock_out_at,
-            'reason' => '出勤と退勤の両方で打刻を忘れました。',
+            'reason' => '出勤と退勤の両方で、記録するのを忘れました。',
             'status' => CorrectionStatus::Pending,
         ]);
         $forgotten->delete();

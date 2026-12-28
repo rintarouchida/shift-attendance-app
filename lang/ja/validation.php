@@ -1,9 +1,9 @@
 <?php
 
 return [
-    'boolean' => ':attributeは、はい・いいえで指定してください。',
-    'confirmed' => ':attributeが確認用の入力と一致しません。',
-    'current_password' => 'パスワードが正しくありません。',
+    'boolean' => ':attributeは、はい・いいえのどちらかを選択してください。',
+    'confirmed' => ':attributeが、確認のために入力したものと違います。',
+    'current_password' => 'パスワードがまちがっています。',
     'date' => ':attributeには正しい日付を入力してください。',
     'date_format' => ':attributeには正しい日付を入力してください。',
     'digits' => ':attributeは:digits桁の数字で入力してください。',
@@ -11,7 +11,7 @@ return [
     'enum' => '選択した:attributeは正しくありません。',
     'exists' => '選択した:attributeは正しくありません。',
     'in' => '選択した:attributeは正しくありません。',
-    'integer' => ':attributeには整数を入力してください。',
+    'integer' => ':attributeは、小数を使わずに数字で入力してください。',
     'max' => [
         'numeric' => ':attributeは:max以下で入力してください。',
         'string' => ':attributeは:max文字以内で入力してください。',
@@ -21,14 +21,14 @@ return [
         'string' => ':attributeは:min文字以上で入力してください。',
     ],
     'password' => [
-        'letters' => ':attributeには文字を含めてください。',
-        'mixed' => ':attributeには大文字と小文字を含めてください。',
-        'numbers' => ':attributeには数字を含めてください。',
-        'symbols' => ':attributeには記号を含めてください。',
-        'uncompromised' => 'この:attributeは漏えいが確認されています。別のものを設定してください。',
+        'letters' => ':attributeにはアルファベットを入れてください。',
+        'mixed' => ':attributeにはアルファベットの大文字と小文字を両方入れてください。',
+        'numbers' => ':attributeには数字を入れてください。',
+        'symbols' => ':attributeには記号（!や?など）を入れてください。',
+        'uncompromised' => 'この:attributeは、ほかのサービスから外にもれたことがあり、危険です。別のものにしてください。',
     ],
     'required' => ':attributeを入力してください。',
-    'string' => ':attributeには文字列を入力してください。',
+    'string' => ':attributeには文字を入力してください。',
     'unique' => 'この:attributeはすでに使われています。',
 
     'attributes' => [
@@ -37,9 +37,9 @@ return [
         'password' => 'パスワード',
         'current_password' => '現在のパスワード',
         'deadline' => '締め切り',
-        'role' => 'ロール',
+        'role' => '役割',
         'amount' => '時給',
-        'effective_from' => '適用開始日',
-        'pin' => 'PIN',
+        'effective_from' => '指定した時給の適用開始日',
+        'pin' => '暗証番号',
     ],
 ];

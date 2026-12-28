@@ -21,23 +21,23 @@ type Props = {
 };
 
 const breadcrumbs: BreadcrumbItem[] = [
-    { title: '打刻修正の申請', href: index() },
+    { title: '出退勤の修正申請', href: index() },
     { title: '新しい申請', href: create() },
 ];
 
 export default function CorrectionsCreate({ attendance, today }: Props) {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
-            <Head title="打刻修正の申請" />
+            <Head title="出退勤の修正申請" />
 
             <div className="max-w-md space-y-6 p-4">
                 <Heading
                     title={
-                        attendance ? '打刻の時刻を直す' : '打刻がない日の申請'
+                        attendance ? '出退勤の時刻を直す' : '記録がない日の申請'
                     }
                     description={
                         attendance
-                            ? `今の打刻：${formatDay(attendance.date)} ${attendance.start}〜${attendance.end ?? '（退勤なし）'}`
+                            ? `今の記録：${formatDay(attendance.date)} ${attendance.start}〜${attendance.end ?? '（退勤なし）'}`
                             : '正しい出勤と退勤の時刻を入力してください'
                     }
                 />
@@ -86,7 +86,7 @@ export default function CorrectionsCreate({ attendance, today }: Props) {
                                 </div>
                             </div>
                             <p className="text-xs text-muted-foreground">
-                                退勤が出勤より早い時刻なら、翌日の退勤として扱います。まだ勤務中のときは、退勤時刻を空にします。
+                                退勤が出勤より早い時刻なら、次の日に退勤したことになります。まだ勤務中のときは、退勤時刻を空のままにします。
                             </p>
                             <InputError message={errors.start} />
                             <InputError message={errors.end} />

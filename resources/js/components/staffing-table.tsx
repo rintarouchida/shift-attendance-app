@@ -17,7 +17,7 @@ export default function StaffingTable({
     if (hours.length === 0) {
         return (
             <p className="text-sm text-muted-foreground">
-                必要人数とシフトが、まだ登録されていません。
+                必要な人数とシフトが、まだ登録されていません。
             </p>
         );
     }
@@ -28,7 +28,7 @@ export default function StaffingTable({
                 <thead className="bg-muted/50 text-muted-foreground">
                     <tr>
                         <th className="px-3 py-1.5 text-left font-medium">
-                            配置/必要
+                            入る人数/必要な人数
                         </th>
                         {hours.map((hour) => (
                             <th key={hour} className="py-1.5 font-medium">

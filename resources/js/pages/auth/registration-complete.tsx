@@ -12,7 +12,7 @@ export default function RegistrationComplete({ staffCode, pin }: Props) {
     return (
         <AuthLayout
             title="登録が完了しました"
-            description="店舗の端末で打刻するときに使う番号です"
+            description="店舗の端末で、出勤と退勤を記録するときに使う番号です"
         >
             <Head title="登録が完了しました" />
 
@@ -26,7 +26,7 @@ export default function RegistrationComplete({ staffCode, pin }: Props) {
                     </dd>
                 </div>
                 <div className="rounded-lg border p-4">
-                    <dt className="text-sm text-muted-foreground">PIN</dt>
+                    <dt className="text-sm text-muted-foreground">暗証番号</dt>
                     <dd className="mt-1 text-2xl font-semibold tabular-nums">
                         {pin}
                     </dd>
@@ -34,12 +34,12 @@ export default function RegistrationComplete({ staffCode, pin }: Props) {
             </dl>
 
             <p className="text-sm text-muted-foreground">
-                PINはこの画面でしか表示されません。必ず控えてください。忘れたときは、設定の「打刻用PIN」から変更できます。
+                暗証番号は、この画面でしか見られません。必ずメモしてください。忘れたときは、設定の「出退勤の暗証番号」から変更できます。
             </p>
 
             <Button asChild className="w-full">
                 <Link href={dashboard()} replace>
-                    控えたので次へ進む
+                    メモしたので次へ進む
                 </Link>
             </Button>
         </AuthLayout>

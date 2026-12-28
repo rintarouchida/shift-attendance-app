@@ -33,6 +33,6 @@ class StoreInvitationRequest extends FormRequest
     /** @return array<string, string> */
     public function messages(): array
     {
-        return ['email.unique' => 'このメールアドレスは登録済みか、招待中です。招待中の場合は一覧から再送してください。'];
+        return ['email.unique' => 'このメールアドレスは登録済みか、招待中です。招待中の場合は、一覧の「もう一度送る」を押してください。'];
     }
 }

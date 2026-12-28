@@ -12,8 +12,8 @@ export default function AppearanceToggleTab({
     const { appearance, updateAppearance } = useAppearance();
 
     const tabs: { value: Appearance; icon: LucideIcon; label: string }[] = [
-        { value: 'light', icon: Sun, label: 'ライト' },
-        { value: 'dark', icon: Moon, label: 'ダーク' },
+        { value: 'light', icon: Sun, label: '明るい' },
+        { value: 'dark', icon: Moon, label: '暗い' },
         { value: 'system', icon: Monitor, label: '端末に合わせる' },
     ];
 

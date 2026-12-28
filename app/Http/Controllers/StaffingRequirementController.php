@@ -34,6 +34,6 @@ class StaffingRequirementController extends Controller
 
         StaffingRequirement::upsert($rows, ['day_of_week', 'hour'], ['required_count']);
 
-        return to_route('staffing-requirements.edit')->with('message', '必要人数を保存しました。');
+        return to_route('staffing-requirements.edit')->with('message', '必要な人数を保存しました。');
     }
 }

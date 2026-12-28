@@ -21,7 +21,7 @@ class ResetPassword extends BaseResetPassword implements ShouldBeEncrypted, Shou
             ->greeting('パスワードの再設定')
             ->line('下のボタンから、新しいパスワードを設定してください。')
             ->action('パスワードを再設定する', $url)
-            ->line('リンクの有効期限は'.config('auth.passwords.users.expire').'分です。')
-            ->line('心当たりがない場合は、このメールを破棄してください。パスワードは変わりません。');
+            ->line('このリンクは、メールが送られてから'.config('auth.passwords.users.expire').'分間使えます。')
+            ->line('心当たりがない場合は、このメールを削除してください。パスワードは変わりません。');
     }
 }

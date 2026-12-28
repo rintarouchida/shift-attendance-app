@@ -14,19 +14,19 @@ class AuditLogPresenter
 {
     private const LABELS = [
         'user_id' => 'スタッフ',
-        'shift_week_id' => 'シフト週の番号',
+        'shift_week_id' => 'シフトの週の番号',
         'start_at' => '開始',
         'end_at' => '終了',
         'work_date' => '勤務日',
         'clock_in_at' => '出勤',
         'clock_out_at' => '退勤',
-        'punch_terminal_id' => '打刻端末の番号',
+        'punch_terminal_id' => '使った端末の番号',
         'amount' => '時給',
-        'effective_from' => '適用開始日',
-        'role' => 'ロール',
+        'effective_from' => '指定した時給の適用開始日',
+        'role' => '役割',
         'status' => '状態',
-        'attendance_id' => '打刻の番号',
-        'self_approved' => '自己承認',
+        'attendance_id' => '出退勤の記録の番号',
+        'self_approved' => '自分で承認',
     ];
 
     private const STATUSES = ['pending' => '申請中', 'approved' => '承認', 'rejected' => '却下'];

@@ -10,7 +10,7 @@ import type { BreadcrumbItem } from '@/types';
 import type { CorrectionSummary } from '@/types/correction';
 
 const breadcrumbs: BreadcrumbItem[] = [
-    { title: '打刻修正の申請', href: index() },
+    { title: '出退勤の修正申請', href: index() },
 ];
 
 export default function CorrectionsIndex({
@@ -20,20 +20,22 @@ export default function CorrectionsIndex({
 }) {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
-            <Head title="打刻修正の申請" />
+            <Head title="出退勤の修正申請" />
 
             <div className="max-w-2xl space-y-6 p-4">
                 <FlashMessage />
                 <Heading
-                    title="打刻修正の申請"
-                    description="打刻の時刻を直すときは「自分の勤怠」から、打刻を忘れた日は「打刻がない日の申請」から申請します"
+                    title="出退勤の修正申請"
+                    description="出退勤の時刻を直すときは「自分の出退勤」から、記録を忘れた日は「記録がない日の申請」から申請します"
                 />
                 <div className="flex flex-wrap gap-2">
                     <Button asChild>
-                        <Link href={attendancesIndex()}>自分の勤怠を開く</Link>
+                        <Link href={attendancesIndex()}>
+                            自分の出退勤を開く
+                        </Link>
                     </Button>
                     <Button variant="outline" asChild>
-                        <Link href={create()}>打刻がない日の申請</Link>
+                        <Link href={create()}>記録がない日の申請</Link>
                     </Button>
                 </div>
                 <CorrectionList corrections={corrections} />

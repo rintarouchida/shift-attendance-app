@@ -78,7 +78,7 @@ export default function MyPage({ week, shifts, corrections }: Props) {
                 </section>
 
                 <section>
-                    <Heading title="打刻修正の申請状況" />
+                    <Heading title="出退勤の修正申請の状況" />
                     <CorrectionList corrections={corrections} />
                     <Link
                         href={correctionsIndex()}

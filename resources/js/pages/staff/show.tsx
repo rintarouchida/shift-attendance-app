@@ -44,13 +44,15 @@ export default function StaffShow({
                 <section>
                     <Heading
                         title={staff.name}
-                        description={`スタッフ番号 ${staff.staff_code ?? '未発行'} / ${staff.email}`}
+                        description={`スタッフ番号 ${staff.staff_code ?? 'まだありません'} / ${staff.email}`}
                     />
-                    {!staff.is_active && <Badge variant="outline">無効</Badge>}
+                    {!staff.is_active && (
+                        <Badge variant="outline">利用停止中</Badge>
+                    )}
                 </section>
 
                 <section>
-                    <Heading variant="small" title="ロール" />
+                    <Heading variant="small" title="役割" />
                     {canUpdateRole ? (
                         <Form
                             {...updateRole.form(staff.id)}
@@ -60,7 +62,7 @@ export default function StaffShow({
                             {({ processing, errors }) => (
                                 <>
                                     <Label htmlFor="role" className="sr-only">
-                                        ロール
+                                        役割
                                     </Label>
                                     <RoleSelect
                                         id="role"
@@ -85,7 +87,7 @@ export default function StaffShow({
                     <Heading
                         variant="small"
                         title="時給の履歴"
-                        description="勤務日の時点で適用されている時給で計算します。同じ適用開始日で登録すると、金額を訂正できます"
+                        description="働いた日の時給で計算します。金額をまちがえたときは、同じ日付でもう一度保存すると直せます"
                     />
                     <Form
                         {...storeWage.form(staff.id)}
@@ -109,7 +111,7 @@ export default function StaffShow({
                                 </div>
                                 <div className="grid w-44 gap-2">
                                     <Label htmlFor="effective_from">
-                                        適用開始日
+                                        指定した時給の適用開始日
                                     </Label>
                                     <Input
                                         id="effective_from"
@@ -143,7 +145,7 @@ export default function StaffShow({
                                 <thead className="bg-muted/50 text-muted-foreground">
                                     <tr>
                                         <th className="px-4 py-3 font-medium">
-                                            適用開始日
+                                            指定した時給の適用開始日
                                         </th>
                                         <th className="px-4 py-3 text-right font-medium">
                                             時給

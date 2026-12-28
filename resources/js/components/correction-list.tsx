@@ -25,7 +25,7 @@ export default function CorrectionList({
                     </div>
                     {correction.current && (
                         <p className="text-muted-foreground tabular-nums">
-                            今の打刻：{correction.current}
+                            今の記録：{correction.current}
                         </p>
                     )}
                     <p className="break-words text-muted-foreground">

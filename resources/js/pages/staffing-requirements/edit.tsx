@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 import { edit, update } from '@/routes/staffing-requirements';
 import type { BreadcrumbItem } from '@/types';
 
-const breadcrumbs: BreadcrumbItem[] = [{ title: '必要人数', href: edit() }];
+const breadcrumbs: BreadcrumbItem[] = [{ title: '必要な人数', href: edit() }];
 
 const DAY_NAMES = ['日', '月', '火', '水', '木', '金', '土'];
 /** 画面では月曜始まりで並べる（値は 0 = 日曜） */
@@ -40,13 +40,13 @@ export default function StaffingRequirementsEdit({ counts }: Props) {
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
-            <Head title="必要人数" />
+            <Head title="必要な人数" />
 
             <form onSubmit={submit} className="space-y-6 p-6">
                 <FlashMessage />
                 <Heading
-                    title="必要人数"
-                    description="曜日と時間帯ごとに、店に必要な人数を入力します。シフト作成ボードで、不足している時間帯を警告します"
+                    title="必要な人数"
+                    description="曜日と時間帯ごとに、店に必要な人数を入力します。人が足りない時間帯は、「シフト作成」の画面で赤く表示されます"
                 />
 
                 <div className="overflow-x-auto rounded-lg border">
@@ -84,7 +84,7 @@ export default function StaffingRequirementsEdit({ counts }: Props) {
                                                     title="0〜99の整数"
                                                     required
                                                     maxLength={2}
-                                                    aria-label={`${DAY_NAMES[day]}曜 ${hour}時の必要人数`}
+                                                    aria-label={`${DAY_NAMES[day]}曜 ${hour}時の必要な人数`}
                                                     className={cn(
                                                         'h-9 w-full min-w-8 rounded border bg-background text-center tabular-nums',
                                                         value === '0' &&

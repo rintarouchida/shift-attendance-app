@@ -10,7 +10,7 @@ export default function DemoMailsShow({ mail }: Props) {
     return (
         <AppLayout
             breadcrumbs={[
-                { title: '送信メール（デモ）', href: index() },
+                { title: '送信メール（お試し版）', href: index() },
                 { title: mail.subject, href: show(mail.id) },
             ]}
         >

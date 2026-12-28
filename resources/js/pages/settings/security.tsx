@@ -172,12 +172,12 @@ export default function Security({
                         <Heading
                             variant="small"
                             title="2段階認証"
-                            description="ログインのときに、スマホの認証アプリに出る番号も確認します"
+                            description="パスワードに加えて、スマホの認証アプリに出る番号でも本人かどうかを確認します"
                         />
                         {twoFactorEnabled ? (
                             <div className="flex flex-col items-start justify-start space-y-4">
                                 <p className="text-sm text-muted-foreground">
-                                    有効です。ログインのときに、認証アプリに表示される番号を入力します。
+                                    オンになっています。ログインのときに、認証アプリに表示される番号を入力します。
                                 </p>
 
                                 <div className="relative inline">
@@ -188,7 +188,7 @@ export default function Security({
                                                 type="submit"
                                                 disabled={processing}
                                             >
-                                                無効にする
+                                                オフにする
                                             </Button>
                                         )}
                                     </Form>
@@ -203,7 +203,7 @@ export default function Security({
                         ) : (
                             <div className="flex flex-col items-start justify-start space-y-4">
                                 <p className="text-sm text-muted-foreground">
-                                    有効にすると、ログインのときに認証アプリの番号も必要になります。パスワードが漏れても、不正なログインを防げます。
+                                    オンにすると、ログインのときに認証アプリの番号も必要になります。パスワードがほかの人に知られても、不正なログインを防げます。
                                 </p>
 
                                 <div>
@@ -228,7 +228,7 @@ export default function Security({
                                                     type="submit"
                                                     disabled={processing}
                                                 >
-                                                    有効にする
+                                                    オンにする
                                                 </Button>
                                             )}
                                         </Form>

@@ -24,7 +24,7 @@ class RegisterInvitedUser
             $invitation = Invitation::whereKey($invitation->id)->lockForUpdate()->firstOrFail();
 
             if (! $invitation->isUsable()) {
-                throw ValidationException::withMessages(['name' => 'この招待はすでに使われているか、期限が切れています。']);
+                throw ValidationException::withMessages(['name' => 'この招待は、すでに使われたか、使える期間が過ぎています。']);
             }
 
             if (User::where('email', $invitation->email)->exists()) {

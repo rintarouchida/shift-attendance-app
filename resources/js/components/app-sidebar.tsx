@@ -48,12 +48,12 @@ const mainNavItems: NavItem[] = [
         icon: CalendarDays,
     },
     {
-        title: '自分の勤怠',
+        title: '自分の出退勤',
         href: attendancesIndex(),
         icon: Clock,
     },
     {
-        title: '打刻修正の申請',
+        title: '出退勤の修正申請',
         href: correctionsIndex(),
         icon: FilePenLine,
     },
@@ -72,7 +72,7 @@ const shiftBoardNavItem: NavItem = {
 };
 
 const requirementNavItem: NavItem = {
-    title: '必要人数',
+    title: '必要な人数',
     href: requirementsEdit(),
     icon: UserCheck,
 };
@@ -84,25 +84,25 @@ const deadlineNavItem: NavItem = {
 };
 
 const reviewNavItem: NavItem = {
-    title: '打刻修正の承認',
+    title: '修正申請の確認',
     href: reviewsIndex(),
     icon: ClipboardCheck,
 };
 
 const terminalNavItem: NavItem = {
-    title: '打刻端末',
+    title: '出退勤の端末',
     href: terminalsIndex(),
     icon: TabletSmartphone,
 };
 
 const auditLogNavItem: NavItem = {
-    title: '監査ログ',
+    title: '操作の記録',
     href: auditLogsIndex(),
     icon: ScrollText,
 };
 
 const demoMailNavItem: NavItem = {
-    title: '送信メール（デモ）',
+    title: '送信メール（お試し版）',
     href: demoMailsIndex(),
     icon: Mail,
 };
@@ -117,7 +117,7 @@ export function AppSidebar() {
     const { auth, demo } = usePage().props;
     const items = [
         {
-            title: auth.can.reviewCorrections ? 'ダッシュボード' : 'マイページ',
+            title: auth.can.reviewCorrections ? 'ホーム' : 'マイページ',
             href: dashboard(),
             icon: LayoutGrid,
         },

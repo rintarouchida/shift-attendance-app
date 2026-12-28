@@ -41,13 +41,13 @@ class PinAuthenticator
             $this->failLocked(self::LOCK_SECONDS);
         }
 
-        throw ValidationException::withMessages(['pin' => 'スタッフ番号またはPINが正しくありません。']);
+        throw ValidationException::withMessages(['pin' => 'スタッフ番号か暗証番号がまちがっています。']);
     }
 
     private function failLocked(int $seconds): never
     {
         throw ValidationException::withMessages([
-            'pin' => 'PINを続けて間違えたため、ロックしています。約'.max(1, (int) ceil($seconds / 60)).'分後にやり直してください。',
+            'pin' => '暗証番号を続けてまちがえたため、今は使えません。約'.max(1, (int) ceil($seconds / 60)).'分後に、もう一度入力してください。',
         ]);
     }
 }

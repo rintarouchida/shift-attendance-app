@@ -69,7 +69,7 @@ export default function AvailabilitiesEdit({ week, days, slots }: Props) {
 
                 {week.is_open ? (
                     <p className="text-sm">
-                        出勤できる時間帯だけを入力してください。終了が開始より早い場合は、翌日の時刻として扱います。
+                        出勤できる時間帯だけを入力してください。終了が開始より早い時刻なら、次の日の時刻になります（例：18:00〜01:00）。
                     </p>
                 ) : (
                     <Alert>
@@ -113,7 +113,7 @@ export default function AvailabilitiesEdit({ week, days, slots }: Props) {
                                     ) : (
                                         daySlots.length === 0 && (
                                             <span className="text-sm text-muted-foreground">
-                                                希望なし
+                                                出勤できない日
                                             </span>
                                         )
                                     )}

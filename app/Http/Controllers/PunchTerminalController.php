@@ -62,7 +62,7 @@ class PunchTerminalController extends Controller
         Gate::authorize('revoke', $punchTerminal);
         $punchTerminal->update(['revoked_at' => now()]);
 
-        return to_route('punch-terminals.index')->with('message', $punchTerminal->name.'を無効化しました。');
+        return to_route('punch-terminals.index')->with('message', $punchTerminal->name.'の利用を停止しました。');
     }
 
     private function current(Request $request): ?PunchTerminal

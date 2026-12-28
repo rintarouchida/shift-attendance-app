@@ -9,7 +9,7 @@ use Symfony\Component\HttpFoundation\Response;
 /** デモ環境で、ほかの人がログインや打刻をできなくなる変更を止める。 */
 class RestrictDemo
 {
-    private const MESSAGE = 'デモ環境では、この操作はできません。';
+    private const MESSAGE = 'お試し版では、この操作はできません。';
 
     private const BLOCKED_ROUTES = [
         'profile.update',

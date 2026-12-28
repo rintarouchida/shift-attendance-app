@@ -28,9 +28,7 @@ type Props = {
     }[];
 };
 
-const breadcrumbs: BreadcrumbItem[] = [
-    { title: 'ダッシュボード', href: dashboard() },
-];
+const breadcrumbs: BreadcrumbItem[] = [{ title: 'ホーム', href: dashboard() }];
 
 export default function Dashboard({
     today,
@@ -42,7 +40,7 @@ export default function Dashboard({
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
-            <Head title="ダッシュボード" />
+            <Head title="ホーム" />
 
             <div className="grid items-start gap-6 p-6 xl:grid-cols-2">
                 <section className="rounded-lg border p-6">
@@ -87,9 +85,7 @@ export default function Dashboard({
                 <div className="space-y-6">
                     <section className="flex items-center justify-between gap-4 rounded-lg border p-6">
                         <div>
-                            <h2 className="font-medium">
-                                未処理の打刻修正申請
-                            </h2>
+                            <h2 className="font-medium">確認待ちの修正申請</h2>
                             <p className="mt-1 text-3xl font-semibold tabular-nums">
                                 {pendingCorrections}
                                 <span className="ml-1 text-base font-normal">
@@ -109,8 +105,8 @@ export default function Dashboard({
 
                     <section className="rounded-lg border p-6">
                         <Heading
-                            title="人員不足"
-                            description="必要人数に足りない時間の合計です"
+                            title="人手が足りない時間"
+                            description="必要な人数に足りていない時間の合計です"
                         />
                         <div className="space-y-6">
                             {weeks.map((week) => (

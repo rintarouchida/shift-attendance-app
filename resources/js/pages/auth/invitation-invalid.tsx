@@ -7,9 +7,9 @@ export default function InvitationInvalid() {
     return (
         <AuthLayout
             title="この招待リンクは使えません"
-            description="有効期限が切れているか、すでに登録が済んでいます。未登録の場合は、店舗の管理者に再送を依頼してください"
+            description="使える期間が過ぎたか、すでに登録が終わっています。まだ登録していない場合は、店長かオーナーに、もう一度送ってもらってください"
         >
-            <Head title="招待リンクが無効です" />
+            <Head title="この招待リンクは使えません" />
             <p className="text-center text-sm">
                 <TextLink href={login()}>ログイン画面へ</TextLink>
             </p>

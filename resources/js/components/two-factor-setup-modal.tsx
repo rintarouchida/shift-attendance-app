@@ -104,7 +104,7 @@ function TwoFactorSetupStep({
                     <div className="relative flex w-full items-center justify-center">
                         <div className="absolute inset-0 top-1/2 h-px w-full bg-border" />
                         <span className="relative bg-card px-2 py-1">
-                            または、次のキーを入力
+                            または、次の文字を認証アプリに入力
                         </span>
                     </div>
 
@@ -261,9 +261,9 @@ export default function TwoFactorSetupModal({
     }>(() => {
         if (twoFactorEnabled) {
             return {
-                title: '2段階認証を有効にしました',
+                title: '2段階認証をオンにしました',
                 description:
-                    '2段階認証が有効になりました。QRコードを読み取るか、キーを認証アプリに入力してください。',
+                    '2段階認証がオンになりました。QRコードを読み取るか、表示された文字を認証アプリに入力してください。',
                 buttonText: '閉じる',
             };
         }
@@ -278,9 +278,9 @@ export default function TwoFactorSetupModal({
         }
 
         return {
-            title: '2段階認証を有効にする',
+            title: '2段階認証をオンにする',
             description:
-                '認証アプリでQRコードを読み取るか、キーを入力してください',
+                'スマホの認証アプリ（Google Authenticatorなど）でQRコードを読み取るか、表示された文字を入力してください',
             buttonText: '次へ',
         };
     }, [twoFactorEnabled, showVerificationStep]);

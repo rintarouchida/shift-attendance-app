@@ -6,7 +6,7 @@ import type { BreadcrumbItem } from '@/types';
 import type { DemoMailSummary } from '@/types/demo-mail';
 
 const breadcrumbs: BreadcrumbItem[] = [
-    { title: '送信メール（デモ）', href: index() },
+    { title: '送信メール（お試し版）', href: index() },
 ];
 
 export default function DemoMailsIndex({
@@ -16,12 +16,12 @@ export default function DemoMailsIndex({
 }) {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
-            <Head title="送信メール（デモ）" />
+            <Head title="送信メール（お試し版）" />
 
             <div className="max-w-3xl space-y-6 p-4">
                 <Heading
-                    title="送信メール（デモ）"
-                    description="デモ環境では、メールを実際には送らず、ここに表示します。操作してから表示されるまで、1分ほどかかります"
+                    title="送信メール（お試し版）"
+                    description="お試し版では、メールを本当には送らず、ここに表示します。操作してから表示されるまで、1分ほどかかります"
                 />
                 {mails.length === 0 ? (
                     <p className="text-sm text-muted-foreground">

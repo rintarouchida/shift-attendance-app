@@ -17,7 +17,7 @@ class EnsureUserIsActive
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 
-            return to_route('login')->with('status', 'このアカウントは無効になっています。店舗の管理者にお問い合わせください。');
+            return to_route('login')->with('status', 'このアカウントは、利用が停止されています。店長かオーナーに聞いてください。');
         }
 
         return $next($request);
