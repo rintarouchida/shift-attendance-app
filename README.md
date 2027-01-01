@@ -10,7 +10,7 @@ LINEや紙でのシフト調整と、手書きやExcelでの勤怠集計をな�
 
 ## デモ
 
-**https://r-uchida-works.sakura.ne.jp**
+**https://r-uchida-works.sakura.ne.jp/shift-attendance**
 
 ログイン画面のボタンから、オーナー、店長、スタッフの3つの役割で試せます。データはすべて架空のもので、毎日午前4時に初期状態へ戻ります。メールは実際には送らず、「送信メール（お試し版）」の画面で読めます（届くまで最大5分ほどかかります）。
 
@@ -244,7 +244,7 @@ http://localhost を開き、次のアカウントでログインできます。
 ./scripts/deploy.sh                # ビルド、転送、マイグレーションまで行う
 ```
 
-接続先は `.env.deploy` に書きます（書き方は `scripts/deploy.sh` の先頭）。サーバーの `.env` は `.env.production.example` を元に作ります。アプリ本体は公開フォルダの外に置き、`public` の中身だけを公開します。
+接続先は `.env.deploy` に書きます（書き方は `scripts/deploy.sh` の先頭）。サーバーの `.env` は `.env.production.example` を元に作ります。アプリ本体は公開フォルダの外に置き、`public` の中身だけをサブフォルダ（`/shift-attendance`）で公開します。
 
 定期処理とメールの送信は、サーバーのcronから5分ごとに次の2つを実行します。
 

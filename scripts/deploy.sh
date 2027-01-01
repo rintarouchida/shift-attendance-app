@@ -14,7 +14,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 APP_DIR=apps/shift-attendance # ホームからの相対パス。ブラウザからは見えない場所
-WEB_DIR=www # 初期ドメインの公開フォルダは www に固定されていて、変更できない
+URL_PATH=/shift-attendance # 1つのドメインに複数のアプリを置けるよう、サブフォルダで公開する
+WEB_DIR=www$URL_PATH # このアプリ専用。余分なファイルは消す
 PHP=/usr/local/php/8.3/bin/php
 IMAGE=sail-8.4/app
 
@@ -26,9 +27,11 @@ echo "==> ビルド: $(git log -1 --format='%h %s')"
 git archive HEAD | tar -x -C "$BUILD/app"
 # 依存パッケージは並列に取得し、2回目からは Docker のボリュームに残したキャッシュを使う
 docker run --rm --entrypoint bash -v "$BUILD/app:/var/www/html" -v shift-deploy-cache:/cache \
-    -e COMPOSER_CACHE_DIR=/cache/composer -e npm_config_cache=/cache/npm -w /var/www/html "$IMAGE" -euc '
+    -e COMPOSER_CACHE_DIR=/cache/composer -e npm_config_cache=/cache/npm -e URL_PATH="$URL_PATH" -w /var/www/html "$IMAGE" -euc '
     export COMPOSER_ALLOW_SUPERUSER=1
-    cp .env.example .env
+    # 画面側のURLは、ビルドのときの APP_URL と ASSET_URL のパスで決まる
+    sed "s#^APP_URL=.*#APP_URL=http://localhost$URL_PATH#" .env.example > .env
+    echo "ASSET_URL=$URL_PATH" >> .env
     composer install --no-dev --no-interaction --prefer-dist --no-progress &
     composer_pid=$!
     npm ci --no-audit --no-fund --prefer-offline
@@ -41,8 +44,8 @@ test -f "$BUILD/app/public/build/manifest.json"
 
 # 公開フォルダには public の中身だけを置き、index.php から本体を読み込む
 cp -R "$BUILD/app/public/." "$BUILD/www/"
-sed "s#__DIR__.'/../#__DIR__.'/../$APP_DIR/#" "$BUILD/app/public/index.php" > "$BUILD/www/index.php"
-test "$(grep -c "'/../$APP_DIR/" "$BUILD/www/index.php")" -eq 3
+sed "s#__DIR__.'/../#__DIR__.'/../../$APP_DIR/#" "$BUILD/app/public/index.php" > "$BUILD/www/index.php"
+test "$(grep -c "'/../../$APP_DIR/" "$BUILD/www/index.php")" -eq 3
 
 if [ "${1:-}" = '--build-only' ]; then
     du -sh "$BUILD/app" "$BUILD/www"
@@ -72,9 +75,7 @@ if ! $SSH "$DEPLOY_SSH" "test -f $APP_DIR/.env"; then
 fi
 
 echo '==> 公開'
-# www にはほかのアプリも置けるように、古いファイルを消すのは build の中だけにする
-rsync -az --delete -e "$SSH" "$BUILD/www/build/" "$DEPLOY_SSH:$WEB_DIR/build/"
-rsync -az -e "$SSH" "$BUILD/www/" "$DEPLOY_SSH:$WEB_DIR/"
+rsync -az --delete -e "$SSH" "$BUILD/www/" "$DEPLOY_SSH:$WEB_DIR/"
 # 途中で失敗したときは、メンテナンス画面のまま止まる
 $SSH "$DEPLOY_SSH" 'sh -s' <<REMOTE
 set -eu
