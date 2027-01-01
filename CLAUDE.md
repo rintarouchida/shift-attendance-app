@@ -39,7 +39,7 @@
 - サーバー上での Node.js 実行 → `npm run build` はローカルかCIで行い、ビルド成果物だけをアップロードする
 - OSの logrotate → ログローテーションはアプリ側で行う（12.2）
 
-定期処理はすべて cron から毎分 `php artisan schedule:run` を呼ぶ形にする。キューは cron で毎分 `php artisan queue:work --stop-when-empty` を実行して処理する。
+定期処理はすべて cron から5分ごとに `php artisan schedule:run` を呼ぶ形にする。キューは cron で5分ごとに `php artisan queue:work --stop-when-empty` を実行して処理する。契約したさくらのレンタルサーバでは毎分の cron を登録できないため、スケジュールの時刻は5分単位にする。
 
 日時はすべて `Asia/Tokyo` で扱う（`config/app.php` の timezone）。
 
@@ -318,5 +318,5 @@ erDiagram
 - [ ] 管理者が owner 1人だけの場合の自己承認 → 仮：許可し、監査ログに明示
 - [ ] gz 化したログの保管期間 → 仮：12か月で削除
 - [ ] 打刻端末での本人確認方式 → 仮：スタッフ番号＋PIN（他の案：QRカード、名前一覧から選んでPIN）
-- [ ] 共用サーバーの契約先 → 未定（PHP 8.2以上、SSH、cron を1分間隔で動かせるかを確認）
+- [x] 共用サーバーの契約先 → さくらのレンタルサーバ（スタンダード）。PHP 8.3、MySQL 8.0、SSH あり。cron は5分間隔
 - [ ] 残業割増（1日8時間超）を将来含めるか → 仮：今回は対象外
