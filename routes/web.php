@@ -19,7 +19,8 @@ use App\Http\Controllers\StaffingRequirementController;
 use App\Http\Middleware\EnsurePunchTerminal;
 use Illuminate\Support\Facades\Route;
 
-Route::redirect('/', '/dashboard')->name('home');
+// Route::redirect はサブフォルダを付けずに転送するため、使わない
+Route::get('/', fn () => to_route('dashboard'))->name('home');
 
 Route::middleware('auth')->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');

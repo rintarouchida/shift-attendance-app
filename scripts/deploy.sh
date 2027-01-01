@@ -81,7 +81,9 @@ $SSH "$DEPLOY_SSH" 'sh -s' <<REMOTE
 set -eu
 cd ~/$APP_DIR
 $PHP artisan migrate --force
-$PHP artisan optimize
+# ルートをキャッシュすると、サブフォルダのトップが405エラーになる
+$PHP artisan route:clear
+$PHP artisan optimize --except=routes
 $PHP artisan up
 REMOTE
 echo '==> 完了'
